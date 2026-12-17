@@ -1,0 +1,32 @@
+Mutation: remove visible error message in showError.
+Expected: affected tests fail.
+Exit code: 1
+✔ initial state has a labelled editor and useful empty guidance (307.872901ms)
+✔ samples fill the editor without a request; clear restores focus and empty state (85.676557ms)
+✖ empty and whitespace-only input is rejected without a request (52.378701ms)
+✖ oversized input is rejected before the request (59.18141ms)
+✔ complete client scenario: example → API request → visible summary, risks and checks (78.05327ms)
+✔ loading is visible; double click, Enter and repeated submit send only one request (85.51219ms)
+✔ zero risks is a valid explicit empty result (72.566159ms)
+✖ invalid diff response preserves input and displays validation guidance (79.013118ms)
+✖ network failure displays an error; retry succeeds without losing input (64.44775ms)
+✖ empty or invalid response is never presented as success (66.853207ms)
+✖ server failure displays a retry action (64.785455ms)
+✔ editing after success clears stale results (70.600992ms)
+✔ model content is text, never executable markup (51.074194ms)
+✔ keyboard activates the sample, then submits and focuses the result (63.884546ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 8
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1209.442801
+✖ failing tests:
+✖ empty and whitespace-only input is rejected without a request (52.378701ms)
+✖ oversized input is rejected before the request (59.18141ms)
+✖ invalid diff response preserves input and displays validation guidance (79.013118ms)
+✖ network failure displays an error; retry succeeds without losing input (64.44775ms)
+✖ empty or invalid response is never presented as success (66.853207ms)
+✖ server failure displays a retry action (64.785455ms)

@@ -1,0 +1,17 @@
+{
+  "name": "diff-lens-itmo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "vendor": "node scripts/vendor.cjs",
+    "test": "node tests-client/review.test.cjs"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.8"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/user-event": "14.6.15",
+    "jsdom": "29.1.1"
+  }
+}

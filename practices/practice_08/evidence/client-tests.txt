@@ -1,0 +1,26 @@
+
+> diff-lens-itmo@1.0.0 test
+> node tests-client/review.test.cjs
+
+✔ initial state has a labelled editor and useful empty guidance (228.285186ms)
+✔ samples fill the editor without a request; clear restores focus and empty state (71.035535ms)
+✔ empty and whitespace-only input is rejected without a request (74.609989ms)
+✔ oversized input is rejected before the request (40.86382ms)
+✔ complete client scenario: example → API request → visible summary, risks and checks (77.048318ms)
+✔ loading is visible; double click, Enter and repeated submit send only one request (70.707147ms)
+✔ zero risks is a valid explicit empty result (51.442715ms)
+✔ invalid diff response preserves input and displays validation guidance (77.6838ms)
+✔ network failure displays an error; retry succeeds without losing input (81.370918ms)
+✔ empty or invalid response is never presented as success (208.543971ms)
+✔ server failure displays a retry action (79.04575ms)
+✔ editing after success clears stale results (71.925963ms)
+✔ model content is text, never executable markup (80.558654ms)
+✔ keyboard activates the sample, then submits and focuses the result (67.534294ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1287.379746

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ревью изменений: резюме, риски и проверки в одном рабочем пространстве.">
+  <title>Diff Lens · ревью изменений</title>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/examples.js" defer></script><script src="/static/app.js" defer></script>
+</head>
+<body data-state="idle">
+<a class="skip-link" href="#diff">Перейти к вводу diff</a>
+<header class="site-header"><div class="page-width header-inner">
+  <a class="brand" href="/" aria-label="Diff Lens — главная"><span class="brand-mark" aria-hidden="true">{↗}</span><span>diff<span class="brand-light">lens</span></span></a>
+  <nav aria-label="Основная навигация"><span class="nav-current">Рабочее место</span><a href="/static/prototype.html">Прототип</a></nav>
+  <span class="course-label">ITMO <span aria-hidden="true">/</span> 08</span>
+</div></header>
+<main class="page-width">
+  <section class="intro" aria-labelledby="page-title"><div>
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ВНИМАНИЕ К ДЕТАЛЯМ</p>
+    <h1 id="page-title">Свежий взгляд<br>на изменения<span class="accent">.</span></h1>
+    <p class="lead-copy">От diff к понятному ревью.<br>Замечайте риски и проверяйте главное до слияния.</p>
+  </div><ol class="journey" aria-label="Этапы работы"><li><span>01</span><div><strong>Добавьте diff</strong><small>Только изменённые строки</small></div></li><li><span>02</span><div><strong>Запустите проверку</strong><small>Резюме и возможные риски</small></div></li><li><span>03</span><div><strong>Проверьте выводы</strong><small>С опорой на код и чек-лист</small></div></li></ol></section>
+  <div class="workspace">
+    <section class="card input-panel" aria-labelledby="input-title">
+      <div class="panel-heading"><div><p class="eyebrow">01 / ИСХОДНЫЕ ДАННЫЕ</p><h2 id="input-title">Что изменилось?</h2></div><span class="badge text-bg-light">unified diff</span></div>
+      <form id="review-form" novalidate aria-busy="false">
+        <label class="form-label" for="diff">Изменения из pull request</label>
+        <p id="diff-help" class="field-help">Вставьте результат <code>git diff</code> или начните с примера.</p>
+        <div class="examples" aria-label="Учебные примеры"><button class="btn btn-sm btn-outline-secondary" type="button" id="example-risks">Пример с рисками <span aria-hidden="true">↗</span></button><button class="btn btn-sm btn-outline-secondary" type="button" id="example-clean">Изменение текста</button></div>
+        <div class="editor-shell"><div class="editor-toolbar"><span><i></i><i></i><i></i></span><span>changes.diff</span><span>UTF-8</span></div><textarea class="form-control" id="diff" name="diff" rows="13" spellcheck="false" autocomplete="off" required aria-describedby="diff-help character-count privacy-note" placeholder="diff --git a/file.py b/file.py&#10;--- a/file.py&#10;+++ b/file.py&#10;@@ -1 +1 @@&#10;-before&#10;+after"></textarea></div>
+        <div class="editor-meta"><span>Текстовый diff одного PR</span><output id="character-count" for="diff">0 / 20 000</output></div>
+        <div class="actions"><button class="btn btn-primary" id="submit-review" type="submit"><span class="submit-label">Проверить изменения</span><span aria-hidden="true">↗</span></button><button class="btn btn-outline-secondary" id="clear-review" type="button">Очистить</button></div>
+        <p id="privacy-note" class="privacy-note">Не вставляйте секреты. В режиме AI изменения отправляются настроенному провайдеру. В демо работают локальные правила.</p>
+      </form>
+    </section>
+    <section class="card output-panel" aria-labelledby="output-title">
+      <div class="panel-heading"><div><p class="eyebrow">02 / РЕЗУЛЬТАТ</p><h2 id="output-title" tabindex="-1">Обзор изменений</h2></div><span class="result-indicator" aria-hidden="true">↗</span></div>
+      <p id="status" role="status" aria-live="polite" class="status-line">Готово к проверке.</p>
+      <div id="empty-state" class="empty-state"><div class="empty-art" aria-hidden="true"><div class="mini-code"><span>+</span><i></i><span>−</span><i></i><span>+</span><i></i></div><span class="lens">⌕</span></div><h3>Всё начинается с diff</h3><p>Добавьте изменения в поле.<br>Здесь появятся резюме, замечания<br>и следующий шаг для проверки.</p><span class="empty-hint">Меньше шума. Больше ясности.</span></div>
+      <div id="loading-state" class="loading-state" hidden><div class="spinner-border" aria-hidden="true"></div><h3>Разбираем изменения</h3><p>Сопоставляем строки и формируем рекомендации.<br>Обычно это занимает несколько секунд.</p></div>
+      <div id="error" class="alert alert-danger" role="alert" hidden></div>
+      <div id="result" hidden>
+        <span id="mode" class="badge mode-badge"></span><p id="summary" class="summary preserve-lines"></p>
+        <div class="section-title"><h3>Возможные риски</h3><span id="risk-count" class="badge count-badge"></span></div>
+        <p id="no-risks" class="alert alert-success" hidden>Замечаний по результатам проверки нет. Это не гарантирует отсутствия ошибок.</p>
+        <ul id="risks" class="risks-list" aria-label="Замечания к изменениям"></ul>
+        <h3 class="checks-title">Что проверить дальше</h3><ol id="checks" class="checks-list"></ol>
+        <p id="request-id" class="request-id"></p>
+      </div>
+      <p class="review-note">Рекомендации помогают ревьюеру. Решение о слиянии остаётся за человеком.</p>
+    </section>
+  </div>
+  <footer class="site-footer"><span>DIFF LENS <span aria-hidden="true">/</span> Учебная практика 08</span><span>Маленькие изменения. Вдумчивое ревью.</span></footer>
+</main>
+</body></html>

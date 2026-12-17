@@ -10,12 +10,12 @@
 https://n8n-itmo.cyrweb.ru/rest/oauth2-credential/callback
 ```
 
-Пользователь создаёт клиент, переносит Client ID и Client Secret напрямую в credential `Gmail account 36` в n8n. Секреты не помещаются в репозиторий или чат. Custom Scopes включён, Enabled Scopes:
+Пользователь создал клиент и перенёс Client ID и Client Secret напрямую в credential `Gmail account 36` в n8n. Секреты не помещаются в репозиторий или чат. Custom Scopes включён, Enabled Scopes:
 
 ```
 https://www.googleapis.com/auth/gmail.send
 ```
 
-Этого права достаточно для отправки отчёта, но не для просмотра почтового ящика. Затем пользователь нажимает Sign in with Google, подтверждает доступ и сохраняет credential. Выбрать его в `Send Gmail HTML` → выполнить тест → проверить полученное письмо → Publish workflow.
+Этого права достаточно для отправки отчёта, но не для просмотра почтового ящика. Пользователь выполнил Sign in with Google, подтвердил доступ и сохранил credential. Он выбран в `Send Gmail HTML`. Проверка 17.12.2026 успешна: письмо получено в Gmail, workflow опубликован.
 
 В режиме Google External / Testing согласие и токены истекают через 7 дней согласно документации n8n. Для последующих учебных запусков может потребоваться повторное подключение. Смена статуса на Production — отдельное действие, сейчас не выполнена.

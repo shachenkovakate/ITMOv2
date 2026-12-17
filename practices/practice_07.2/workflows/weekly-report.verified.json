@@ -349,7 +349,13 @@
         2752,
         464
       ],
-      "webhookId": "0421c246-ffd1-4dd1-8c72-58314c6e058f"
+      "webhookId": "0421c246-ffd1-4dd1-8c72-58314c6e058f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zNOnzcG0eGrJmjmw",
+          "name": "Gmail account 36"
+        }
+      }
     },
     {
       "parameters": {
@@ -525,13 +531,14 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "288ce102-be35-4fe8-a9b6-483ed0ccd8e3",
+  "versionId": "a790d324-9d58-4a75-8306-d5c0873a09e6",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "instanceId": "68dbbb4e8fa686c3fd4e9982ade6836edb66976f207553e7ac22df961581c78c"
   },
   "nodeGroups": [],

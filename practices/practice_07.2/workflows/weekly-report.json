@@ -356,7 +356,13 @@
       "position": [
         2740,
         0
-      ]
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zNOnzcG0eGrJmjmw",
+          "name": "Gmail account 36"
+        }
+      }
     },
     {
       "id": "8b41d28265e4e9d17205e4834776736b",

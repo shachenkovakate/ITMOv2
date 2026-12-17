@@ -1,0 +1,10 @@
+Mutation: remove rendered error from ItemForm.
+Expected: error/retry test fails.
+Exit=1
+ ❯ tests/forms.test.tsx (10 tests | 1 failed | 9 skipped) 1489ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/forms.test.tsx > card form > preserves exact input after server failure and retries the same operation
+TestingLibraryElementError: Unable to find role="alert"
+Restored original source in finally.

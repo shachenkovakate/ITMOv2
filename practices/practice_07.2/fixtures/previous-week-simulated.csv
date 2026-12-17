@@ -1,0 +1,2 @@
+week_end,snapshot,source
+"2026-12-10","{""week_end"":""2026-12-10"",""start"":""2026-12-03T16:43:37.000Z"",""end"":""2026-12-10T16:43:37.000Z"",""previous_end"":""2026-12-03"",""total"":3,""types"":{""bug"":2,""task"":1,""feature"":0,""unknown"":0},""authors"":{""demo-author"":3},""source"":""simulated""}","simulated"

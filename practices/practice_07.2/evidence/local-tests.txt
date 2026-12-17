@@ -1,0 +1,15 @@
+✔ only opened Issues in the configured repo are processed (2.025123ms)
+✔ confidence threshold including exact boundary and structured output (0.53141ms)
+✔ Monday schedule covers exactly seven days and uses Moscow date (0.769782ms)
+✔ aggregation deduplicates labels, excludes PRs and exact end boundary (0.543902ms)
+✔ incomplete search is an error, never a partial report (0.31183ms)
+✔ deltas retain authors who disappeared (0.387602ms)
+✔ email escapes model text and labels simulated baseline clearly (17.966318ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31.034798

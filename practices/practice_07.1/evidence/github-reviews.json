@@ -1,0 +1,18 @@
+[
+  {
+    "id": 6395266296,
+    "body": "## 🔎 Ревью изменений\n\n| Параметр | Значение |\n|---|---|\n| Модель | openai/gpt-5.2 |\n| Блоков проверено | 2 |\n| Коммит | `52ee37e` |\n\nЗамечания прикреплены к изменённым строкам. Проверьте рекомендации перед применением.",
+    "html_url": "https://github.com/shachenkovakate/ITMOv2/pull/5#pullrequestreview-6395266296",
+    "state": "COMMENTED",
+    "commit_id": "52ee37e277e125ce7f62733bcdd20c6407439c7d",
+    "submitted_at": "2026-12-17T16:20:28Z"
+  },
+  {
+    "id": 6395333276,
+    "body": "## 🔎 Ревью изменений\n\n| Параметр | Значение |\n|---|---|\n| Модель | openai/gpt-4.1 |\n| Блоков проверено | 2 |\n| Коммит | `52ee37e` |\n\nЗамечания прикреплены к изменённым строкам. Проверьте рекомендации перед применением.",
+    "html_url": "https://github.com/shachenkovakate/ITMOv2/pull/5#pullrequestreview-6395333276",
+    "state": "COMMENTED",
+    "commit_id": "52ee37e277e125ce7f62733bcdd20c6407439c7d",
+    "submitted_at": "2026-12-17T16:24:01Z"
+  }
+]

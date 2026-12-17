@@ -1,0 +1,23 @@
+✔ PR open starts primary review with stable PR identity (1.727432ms)
+✔ close, synchronize and reopen do not start automatic review (0.224718ms)
+✔ both exact commands select different models (0.196244ms)
+✔ ordinary issue, unrelated text, bots and another repository are ignored (0.187147ms)
+✔ identical models are rejected (1.294798ms)
+✔ one anchor per hunk uses real line numbers (0.653869ms)
+✔ deletion-only hunk attaches to old side (0.197206ms)
+✔ new file and rename use new filename (0.383935ms)
+✔ quoted UTF-8 filenames are decoded (0.460905ms)
+✔ diff content resembling file headers is still changed code (0.345091ms)
+✔ file boundaries reset line mapping (0.248963ms)
+✔ binary diff has no fabricated comments (0.152532ms)
+✔ review payload binds every hunk and commit (0.574039ms)
+✔ partial or empty model responses prevent publication (0.245696ms)
+✔ workflow gates primary before LLM and records only after publication (1.622884ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18.018746

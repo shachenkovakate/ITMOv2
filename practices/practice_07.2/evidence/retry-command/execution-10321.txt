@@ -1,0 +1,142 @@
+Browser tab: 24, Title: "▶️ ITMO 7.2 · Обработка Issues - n8n", URL: "https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10321".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 207-209, 257, 259-261, 263-264, 266-270, 274-276, 280-293, 306-321, 325-343
+~				210 link Description: Retry Issue classification command, Value: n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/history/77767e07-45a1-4028-9b47-001c0ec18854
+~								217 container Edge from 18f0198d-d89c-4a7b-a941-0a768ef884c8 to 7e0b4819-9918-4899-93b3-c8caa8c934ec
+~								219 container Edge from 18f0198d-d89c-4a7b-a941-0a768ef884c8 to e7e0201c-8548-4c7d-b9b1-fd43c115229e
+~								221 container Edge from 18f0198d-d89c-4a7b-a941-0a768ef884c8 to 03a9115e-aa10-4d1e-bdec-4f22fa93f04a
+~								223 container Edge from 18f0198d-d89c-4a7b-a941-0a768ef884c8 to c5cdef06-2380-4c36-8e17-5293f04883e6
+~								225 container Edge from 7e0b4819-9918-4899-93b3-c8caa8c934ec to f0eb1966-49f7-4d3e-a0c5-1d8b9319d810
+~								227 container Edge from e7e0201c-8548-4c7d-b9b1-fd43c115229e to f0eb1966-49f7-4d3e-a0c5-1d8b9319d810
+~								229 container Edge from 03a9115e-aa10-4d1e-bdec-4f22fa93f04a to f0eb1966-49f7-4d3e-a0c5-1d8b9319d810
+~								231 container Edge from c5cdef06-2380-4c36-8e17-5293f04883e6 to 1d3623ab-5242-4ff1-9a12-d7eedff2dda9
+~								233 container Edge from 2d7d2ffb-30a0-4e7e-88f7-5a6b4a45b75d to 78d1761f-008f-4963-9d46-a9d36fff4882
+~								235 container Edge from 78d1761f-008f-4963-9d46-a9d36fff4882 to 64738ffb-9497-462d-b1b6-e38ff529494d
+~								237 container Edge from 64738ffb-9497-462d-b1b6-e38ff529494d to d00e55f5-373a-4365-841e-3904039e045d
+~								239 container Edge from 51b49476-ea67-4c4c-91f1-8663b7190e4c to d78de238-5835-4204-a87c-82cf96561bed
+~								241 container Edge from d78de238-5835-4204-a87c-82cf96561bed to 18f0198d-d89c-4a7b-a941-0a768ef884c8
+~								243 container Edge from d78de238-5835-4204-a87c-82cf96561bed to 0057d281-1293-4638-9538-1f09b8cebf29
+~								245 container Edge from f0eb1966-49f7-4d3e-a0c5-1d8b9319d810 to 1d3623ab-5242-4ff1-9a12-d7eedff2dda9
+~								247 container Edge from d00e55f5-373a-4365-841e-3904039e045d to aa19d143-540e-4d7d-a923-833170fb86d6
+~								249 container Edge from aa19d143-540e-4d7d-a923-833170fb86d6 to 51b49476-ea67-4c4c-91f1-8663b7190e4c
+~								251 container Edge from 0057d281-1293-4638-9538-1f09b8cebf29 to e739be93-2fbb-4f2a-8cdf-d381aa638fdf
+~								253 container Edge from e739be93-2fbb-4f2a-8cdf-d381aa638fdf to ed92a32d-6761-4269-86f6-b09341420eae
+~								255 container Edge from e739be93-2fbb-4f2a-8cdf-d381aa638fdf to ed92a32d-6761-4269-86f6-b09341420eae
+~							256 image
++								257 container Edge from e5faff55-645c-4428-8ac6-d953178cc4b8 to 78d1761f-008f-4963-9d46-a9d36fff4882
+~							258 text 1 item
++							259 text 1 item
++							260 text 1 item
++							261 text 1 item
+~							262 text 1 item
++							263 text 1 item
++							264 text 1 item
+~							265 text 1 item
++							266 text 1 item
++							267 container
++								268 button More actions
++								269 container
++									270 text Issue opened shachenkovakate/ITMOv2: issues
+~								272 button More actions
+~								273 text Issue context
++							274 container
++								275 button More actions
++								276 text Skip processed issue
+~								278 button More actions
+~								279 text Classifier arguments
++							280 container
++								281 text Success
++								282 text Error
++								283 button More actions
++								284 container
++									285 text Execute classifier Workflow: xDT12dlISmRrAXDC
++							286 container
++								287 text bug
++								288 text task
++								289 text feature
++								290 text unknown
++								291 button More actions
++								292 container
++									293 text Route type mode: Rules
+~								296 text Label bug
+~								299 text Label task
+~								302 text Label feature
+~								305 text Label unknown
++							306 container
++								307 button More actions
++								308 text Reply to issue
++							309 container
++								310 button More actions
++								311 text Record issue
++							312 container
++								313 button More actions
++								314 container
++									315 heading Обращение → классификация → ответ, Value: 2
++										316 text Обращение → классификация → ответ
++									317 text Новое Issue или /retry_classification. Классификатор вынесен в отдельный workflow.
++									318 text confidence < 0.8 → needs-triage без комментария.
++									319 text Первое Issue автора определяется по истории GitHub, включая закрытые Issues; PR исключены.
++									320 text Приветствие и правила — только при первом Issue.
++									321 text Data Table исключает повторную обработку.
+~								323 button More actions
+~								324 text Get author issues
++							325 container
++								326 button More actions
++								327 text Welcome context
++							328 container
++								329 button More actions
++								330 text Build failure comment
++							331 container
++								332 text Success
++								333 text Error
++								334 button More actions
++								335 text Publish failure comment
++							336 container
++								337 button More actions
++								338 text Finish with error
++							339 container
++								340 button More actions
++								341 container
++									342 heading Если классификация не удалась, Value: 2
++										343 text Если классификация не удалась
++									344 text Понятный комментарий в Issue с причиной и следующим шагом.
++									345 text Запись в processed_issues не добавляется. После уведомления запуск завершается со статусом Error.
++									346 text Ошибка уведомления не запускает повторную отправку.
++							347 container
++								348 button More actions
++								349 container
++									350 text Issue command shachenkovakate/ITMOv2: issue_comment
++						351 image
++						352 image
++						353 container
++							354 button Zoom to Fit
++							355 button Zoom In
++							356 button Zoom Out
+~						191 text Logs Error in 2.649s
+~							197 row (selectable, collapsed) Skip processed issue, Secondary Actions: Expand
++							357 row (selectable, collapsed) Get author issues, Secondary Actions: Expand
++								358 text Get author issues
++							359 row (selectable, collapsed) Welcome context, Secondary Actions: Expand
++								360 text Welcome context
++							361 row (selectable, collapsed) Classifier arguments, Secondary Actions: Expand
++								362 text Classifier arguments
++							363 row (selectable, collapsed) Execute classifier, Secondary Actions: Expand
++								364 text Execute classifier
++							365 row (selectable, collapsed) Build failure comment, Secondary Actions: Expand
++								366 text Build failure comment
++							367 row (selectable, collapsed) Publish failure comment, Secondary Actions: Expand
++								368 text Publish failure comment
++							369 row (selected, collapsed) Finish with error, Secondary Actions: Expand
++								370 text Finish with error
+~						200 text Finish with error Error in 6ms
++						371 text 1 item
++						372 container
++							373 text Issue classification failed at Execute classifier; execution 10321. Failure comment published. Error details
++							374 button
++							375 button (collapsed)  Other info, Secondary Actions: Expand
++								376 text  Other info
++		377 container notification_7
++			378 heading Problem in node ‘Finish with error‘, Value: 2
++				379 text Problem in node ‘Finish with error‘
++			380 text Issue classification failed at Execute classifier; execution 10321. Failure comment published.
+The focused UI element is 369 row (selected, collapsed) Finish with error, Secondary Actions: Expand

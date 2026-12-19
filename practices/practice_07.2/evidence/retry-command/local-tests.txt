@@ -1,0 +1,34 @@
+✔ safe comment identifies Issue, explains retry, and keeps raw errors private (1.548709ms)
+✔ known errors select fixed descriptions, never quote arbitrary model output (0.248208ms)
+✔ invalid repository, Issue identity or failure stage cannot send a comment (0.227334ms)
+✔ issues.json: classifier failure notifies then stops, with no route to Record issue (2.761194ms)
+✔ issues.verified.json: classifier failure notifies then stops, with no route to Record issue (1.618793ms)
+✔ opened events must be Issues in the configured repo (0.153364ms)
+✔ confidence threshold including exact boundary and structured output (0.162592ms)
+✔ Monday schedule covers exactly seven days and uses Moscow date (0.328787ms)
+✔ aggregation deduplicates labels, excludes PRs and exact end boundary (0.245013ms)
+✔ incomplete search is an error, never a partial report (0.181634ms)
+✔ deltas retain authors who disappeared (0.162772ms)
+✔ email escapes model text and labels simulated baseline clearly (9.52691ms)
+✔ issues.json: reply expression produces valid GitHub JSON for each type and author (3.095993ms)
+✔ issues.verified.json: reply expression produces valid GitHub JSON for each type and author (3.320604ms)
+✔ retry retains the original Issue context even when another person comments later (0.165622ms)
+✔ only a new exact human command on an Issue in this repository is accepted (0.160996ms)
+✔ first Issue stays first on retry even after later Issues; a later Issue stays non-first (0.257942ms)
+✔ issues.json: both triggers share identity, dedup and first-Issue checks before the classifier (2.440371ms)
+✔ issues.verified.json: both triggers share identity, dedup and first-Issue checks before the classifier (2.082311ms)
+✔ recorded GitHub history keeps actual Issue #6 first when retried by another commenter (1.027316ms)
+✔ first actual Issue gets welcome for any repository association (0.141941ms)
+✔ closed earlier Issue prevents another welcome even for NONE (0.089025ms)
+✔ earlier PR does not count; equal timestamps use issue number (0.076229ms)
+✔ all pages are inspected, including after a page full of PRs (0.13268ms)
+✔ missing, failed, malformed or incomplete history cannot grant welcome (0.193112ms)
+✔ known older Issue prevents welcome while current Issue is not listed yet (0.048279ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47.832941

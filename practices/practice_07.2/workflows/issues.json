@@ -35,12 +35,45 @@
       "webhookId": "itmo-7-2-issues-kate"
     },
     {
+      "id": "214884aa6686c9816964c57119f119ad",
+      "name": "Issue command",
+      "type": "n8n-nodes-base.githubTrigger",
+      "typeVersion": 1,
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "list",
+          "value": "shachenkovakate"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "list",
+          "value": "ITMOv2"
+        },
+        "events": [
+          "issue_comment"
+        ],
+        "options": {}
+      },
+      "position": [
+        0,
+        220
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "4O8jqJaRUiPW7mXF",
+          "name": "GitHub account 9"
+        }
+      },
+      "webhookId": "itmo-7-2-issue-command-kate"
+    },
+    {
       "id": "53913bcdeeb4643bd2afb895e86a66a0",
       "name": "Issue context",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "parameters": {
-        "jsCode": "function normalizeIssue(event, repository) {\n  const b=event.body??event;\n  if(b.action!=='opened'||!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;\n  return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,author_association:b.issue.author_association};\n}\nconst issue=normalizeIssue($input.first().json,'shachenkovakate/ITMOv2');return issue?[{json:issue}]:[];"
+        "jsCode": "function normalizeIssue(event, repository) {\n  const b=event.body??event;\n  if(!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;\n  const opened=b.action==='opened'&&!b.comment;\n  const retry=b.action==='created'&&b.comment?.user?.type==='User'&&\n    typeof b.comment.body==='string'&&b.comment.body.trim()==='/retry_classification';\n  if(!opened&&!retry) return null;\n  // The command requests another attempt for the original Issue, not its commenter.\n\n  return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,author_association:b.issue.author_association};\n}\nconst issue=normalizeIssue($input.first().json,'shachenkovakate/ITMOv2');return issue?[{json:issue}]:[];"
       },
       "position": [
         240,
@@ -482,7 +515,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "parameters": {
-        "content": "## Обращение → классификация → ответ\nТолько opened. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nПервое Issue автора определяется по истории GitHub, включая закрытые Issues; PR исключены.\nПриветствие и правила — только при первом Issue.\nData Table исключает повторную обработку.",
+        "content": "## Обращение → классификация → ответ\nНовое Issue или команда /retry_classification. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nПервое Issue автора определяется по истории GitHub, включая закрытые Issues; PR исключены.\nПриветствие и правила — только при первом Issue.\nData Table исключает повторную обработку.",
         "width": 1500,
         "height": 400,
         "color": 5
@@ -498,7 +531,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "parameters": {
-        "jsCode": "function buildFailureComment({context, stage, error, executionId}) {\n  if (context?.repository !== 'shachenkovakate/ITMOv2' || !Number.isSafeInteger(context.number) || context.number < 1)\n    throw Error('Cannot notify: no validated Issue identity');\n  if (stage !== 'Execute classifier') throw Error('Cannot notify: unsupported failure stage');\n  const message = typeof error === 'string' ? error : typeof error?.message === 'string' ? error.message : '';\n  const status = Number(error?.statusCode ?? error?.httpCode ?? error?.status);\n  let reason = 'Не удалось выполнить автоматическую классификацию обращения.';\n  if (status === 401 || status === 403 || /\\b(401|403)\\b|unauthori[sz]ed|forbidden|invalid api key/i.test(message))\n    reason = 'Не удалось получить доступ к сервису классификации. Владельцу workflow нужно проверить подключение.';\n  else if (status === 429 || /\\b429\\b|rate.?limit|too many requests/i.test(message))\n    reason = 'Сервис классификации временно ограничил число запросов.';\n  else if (/timed?\\s*out|timeout|ETIMEDOUT/i.test(message))\n    reason = 'Сервис классификации не ответил за отведённое время.';\n  else if (/parser|parse|output.*format|invalid classifier confidence|schema|structured output/i.test(message))\n    reason = 'Ответ модели не прошёл проверку формата.';\n  const run = /^\\d+$/.test(String(executionId)) ? String(executionId) : 'не определён';\n  const body = `## ⚠️ Не удалось классифицировать Issue\\n\\n${reason}\\n\\nIssue сохранено в GitHub, но автоматическая обработка не завершена. Лейбл типа и обычный ответ в этом запуске не публиковались; запись об успешной обработке не добавлена.\\n\\n**Что делать:** попросите владельца workflow проверить ошибку в n8n. После устранения причины повторно доставьте исходное событие opened этого Issue через Redeliver в настройках webhook GitHub. Закрывать и заново открывать Issue не нужно.\\n\\nНомер запуска n8n: \\`${run}\\`.\\n\\n<!-- itmo-issue-failure:${run} -->`;\n  return {repository:context.repository,number:context.number,body,\n    failure_message:`Issue classification failed at Execute classifier; execution ${run}.`};\n}\nreturn [{json:buildFailureComment({context:$('Issue context').first().json,stage:$prevNode.name,error:$input.first().json.error,executionId:$execution.id})}];"
+        "jsCode": "function buildFailureComment({context, stage, error, executionId}) {\n  if (context?.repository !== 'shachenkovakate/ITMOv2' || !Number.isSafeInteger(context.number) || context.number < 1)\n    throw Error('Cannot notify: no validated Issue identity');\n  if (stage !== 'Execute classifier') throw Error('Cannot notify: unsupported failure stage');\n  const message = typeof error === 'string' ? error : typeof error?.message === 'string' ? error.message : '';\n  const status = Number(error?.statusCode ?? error?.httpCode ?? error?.status);\n  let reason = 'Не удалось выполнить автоматическую классификацию обращения.';\n  if (status === 401 || status === 403 || /\\b(401|403)\\b|unauthori[sz]ed|forbidden|invalid api key/i.test(message))\n    reason = 'Не удалось получить доступ к сервису классификации. Владельцу workflow нужно проверить подключение.';\n  else if (status === 429 || /\\b429\\b|rate.?limit|too many requests/i.test(message))\n    reason = 'Сервис классификации временно ограничил число запросов.';\n  else if (/timed?\\s*out|timeout|ETIMEDOUT/i.test(message))\n    reason = 'Сервис классификации не ответил за отведённое время.';\n  else if (/parser|parse|output.*format|invalid classifier confidence|schema|structured output/i.test(message))\n    reason = 'Ответ модели не прошёл проверку формата.';\n  const run = /^\\d+$/.test(String(executionId)) ? String(executionId) : 'не определён';\n  const body = `## ⚠️ Не удалось классифицировать Issue\\n\\n${reason}\\n\\nIssue сохранено в GitHub, но автоматическая обработка не завершена. Лейбл типа и обычный ответ в этом запуске не публиковались; запись об успешной обработке не добавлена.\\n\\n**Что делать:** попросите владельца workflow проверить ошибку в n8n. После устранения причины оставьте в этом Issue отдельный комментарий с командой \\`/retry_classification\\`. Это повторит попытку обработки того же обращения. Закрывать и заново открывать Issue не нужно.\\n\\nНомер запуска n8n: \\`${run}\\`.\\n\\n<!-- itmo-issue-failure:${run} -->`;\n  return {repository:context.repository,number:context.number,body,\n    failure_message:`Issue classification failed at Execute classifier; execution ${run}.`};\n}\nreturn [{json:buildFailureComment({context:$('Issue context').first().json,stage:$prevNode.name,error:$input.first().json.error,executionId:$execution.id})}];"
       },
       "position": [
         1460,
@@ -640,6 +673,17 @@
       ]
     },
     "Issue opened": {
+      "main": [
+        [
+          {
+            "node": "Issue context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Issue command": {
       "main": [
         [
           {

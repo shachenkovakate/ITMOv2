@@ -15,7 +15,7 @@ function buildFailureComment({context, stage, error, executionId}) {
   else if (/parser|parse|output.*format|invalid classifier confidence|schema|structured output/i.test(message))
     reason = 'Ответ модели не прошёл проверку формата.';
   const run = /^\d+$/.test(String(executionId)) ? String(executionId) : 'не определён';
-  const body = `## ⚠️ Не удалось классифицировать Issue\n\n${reason}\n\nIssue сохранено в GitHub, но автоматическая обработка не завершена. Лейбл типа и обычный ответ в этом запуске не публиковались; запись об успешной обработке не добавлена.\n\n**Что делать:** попросите владельца workflow проверить ошибку в n8n. После устранения причины повторно доставьте исходное событие opened этого Issue через Redeliver в настройках webhook GitHub. Закрывать и заново открывать Issue не нужно.\n\nНомер запуска n8n: \`${run}\`.\n\n<!-- itmo-issue-failure:${run} -->`;
+  const body = `## ⚠️ Не удалось классифицировать Issue\n\n${reason}\n\nIssue сохранено в GitHub, но автоматическая обработка не завершена. Лейбл типа и обычный ответ в этом запуске не публиковались; запись об успешной обработке не добавлена.\n\n**Что делать:** попросите владельца workflow проверить ошибку в n8n. После устранения причины оставьте в этом Issue отдельный комментарий с командой \`/retry_classification\`. Это повторит попытку обработки того же обращения. Закрывать и заново открывать Issue не нужно.\n\nНомер запуска n8n: \`${run}\`.\n\n<!-- itmo-issue-failure:${run} -->`;
   return {repository:context.repository,number:context.number,body,
     failure_message:`Issue classification failed at Execute classifier; execution ${run}.`};
 }

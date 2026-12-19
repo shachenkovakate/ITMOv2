@@ -1,7 +1,13 @@
 'use strict';
 function normalizeIssue(event, repository) {
   const b=event.body??event;
-  if(b.action!=='opened'||!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;
+  if(!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;
+  const opened=b.action==='opened'&&!b.comment;
+  const retry=b.action==='created'&&b.comment?.user?.type==='User'&&
+    typeof b.comment.body==='string'&&b.comment.body.trim()==='/retry_classification';
+  if(!opened&&!retry) return null;
+  // The command requests another attempt for the original Issue, not its commenter.
+
   return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,author_association:b.issue.author_association};
 }
 function welcomeContext(issue, pages) {

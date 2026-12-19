@@ -8,7 +8,7 @@ test('safe comment identifies Issue, explains retry, and keeps raw errors privat
  const raw='private token=fixture-secret internal host example.invalid';const r=run(raw);
  assert.equal(r.repository,context.repository);assert.equal(r.number,17);
  assert.ok(r.body.includes('Не удалось выполнить автоматическую классификацию'));
- assert.ok(r.body.includes('повторно доставьте исходное событие opened'));
+ assert.ok(r.body.includes('отдельный комментарий с командой `/retry_classification`'));
  assert.ok(r.body.includes('Закрывать и заново открывать Issue не нужно'));
  assert.ok(r.body.includes('<!-- itmo-issue-failure:12345 -->'));
  assert.ok(!JSON.stringify(r).includes('fixture-secret'));assert.ok(!r.body.includes('\\n'));

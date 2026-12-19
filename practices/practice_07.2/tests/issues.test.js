@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {normalizeIssue,classifyResult,weekWindow,aggregateIssues,compareWeeks,renderReport}=require('../src/issues');
 const event={action:'opened',repository:{full_name:'owner/repo'},issue:{id:42,number:6,title:'Title',body:null,user:{login:'kate'},author_association:'NONE'}};
-test('only opened Issues in the configured repo are processed',()=>{
+test('opened events must be Issues in the configured repo',()=>{
  assert.equal(normalizeIssue({...event,action:'labeled'},'owner/repo'),null);
  assert.equal(normalizeIssue(event,'other/repo'),null);
  assert.equal(normalizeIssue({...event,issue:{...event.issue,pull_request:{}}},'owner/repo'),null);

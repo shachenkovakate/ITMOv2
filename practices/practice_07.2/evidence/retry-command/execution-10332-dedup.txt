@@ -1,0 +1,3 @@
+Browser tab: 24, Title: "▶️ ITMO 7.2 · Обработка Issues - n8n", URL: "https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10332".
+There has been no change in the accessibility tree.
+The focused UI element is 197 row (selected, collapsed) Skip processed issue, Secondary Actions: Expand

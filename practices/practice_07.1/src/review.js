@@ -107,8 +107,8 @@ function validateModelReview(raw, hunks) {
 function assembleReview(context, hunks, raw) {
   const result = validateModelReview(raw,hunks);
   const comments = hunks.map((h,i) => ({path:h.path, ...h.anchor,
-    body:`### 🔎 Блок ${h.hunk_id}\n\n${result.comments[i].body}\n\n---\n*AI-ревью · ${context.model} · whole-diff-v2*`}));
+    body:`### 🔎 Блок ${h.hunk_id}\n\n${result.comments[i].body}\n\n---\n*AI-ревью · ${context.model}*`}));
   return {commit_id:context.head_sha, event:'COMMENT',
-    body:`## 🔎 Ревью всего diff\n\n${result.summary}\n\n| Параметр | Значение |\n|---|---|\n| Модель | ${context.model} |\n| Блоков проверено | ${hunks.length} |\n| Анализ | Весь diff одним запросом |\n| Коммит | \`${context.head_sha.slice(0,7)}\` |\n\nАдреса комментариев определены кодом по ID блоков. Рекомендации требуют проверки человеком.\n\n*whole-diff-v2*`, comments};
+    body:`## 🔎 Ревью изменений\n\n${result.summary}\n\n| Параметр | Значение |\n|---|---|\n| Модель | ${context.model} |\n| Блоков проверено | ${hunks.length} |\n| Коммит | \`${context.head_sha.slice(0,7)}\` |\n\nРекомендации требуют проверки человеком.`, comments};
 }
 module.exports = {normalizeEvent, parseDiff, prepareWholeDiff, validateModelReview, assembleReview};

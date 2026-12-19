@@ -52,7 +52,7 @@ add('Remember reviewed PR','n8n-nodes-base.dataTable',1,{resource:'row',operatio
 for(const [name,content,x,width,color] of [
  ['Start','## 01 · События\nPR opened или точная команда в комментарии.\nВыберите GitHub credential в триггерах и HTTP-нодах.',-50,650,5],
  ['State','## 02 · Память\nСоздайте Data Table reviewed_prs и выберите её в обеих нодах.\nПовтор primary останавливается здесь. Other сравнивает вторую модель.',650,650,4],
- ['AI','## 03 · Весь diff одним запросом\n1 item → 1 вызов модели. Контекст всех файлов вместе.\nJSON: summary + comments[hunk_id, body].\nКод проверяет полноту ID и сам назначает строки.\nДо 60 000 символов / 60 блоков, без обрезания.',1350,880,6],
+ ['AI','## 03 · Анализ кода\nМодель проверяет изменения и связи между файлами.\nВозвращает общий вывод и замечания к блокам.\nКод проверяет ответ и привязывает комментарии к diff.',1350,880,6],
  ['Result','## 04 · Публикация\nПроверка SHA → inline review → запись в Data Table.\nСостояние сохраняется после успешной публикации.',2270,1000,3]]) {
  add(name,'n8n-nodes-base.stickyNote',1,{content,width,height:550,color},x,-200);
 }

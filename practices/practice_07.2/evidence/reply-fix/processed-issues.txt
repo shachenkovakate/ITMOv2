@@ -1,0 +1,3 @@
+Browser tab: 26, Title: "Data tables > processed_issues - n8n", URL: "https://n8n-itmo.cyrweb.ru/projects/OozpLkeZ8QUFySoJ/datatables/bR2zBeKYu4WNVMFM".
+There has been no change in the accessibility tree.
+The focused UI element is 0 AXWebArea Data tables > processed_issues - n8n, URL: n8n-itmo.cyrweb.ru/projects/OozpLkeZ8QUFySoJ/datatables/bR2zBeKYu4WNVMFM

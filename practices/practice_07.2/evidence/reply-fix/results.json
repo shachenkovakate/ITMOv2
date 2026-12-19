@@ -1,0 +1,60 @@
+[
+  {
+    "expected": "bug",
+    "number": 12,
+    "id": 7122278223,
+    "url": "https://github.com/shachenkovakate/ITMOv2/issues/12",
+    "labels": [
+      "bug"
+    ],
+    "comments": [
+      {
+        "id": 7868292922,
+        "url": "https://github.com/shachenkovakate/ITMOv2/issues/12#issuecomment-7868292922",
+        "body": "Спасибо за обращение! Тип — bug. Мы передали его на рассмотрение."
+      }
+    ]
+  },
+  {
+    "expected": "task",
+    "number": 13,
+    "id": 7122278443,
+    "url": "https://github.com/shachenkovakate/ITMOv2/issues/13",
+    "labels": [
+      "task"
+    ],
+    "comments": [
+      {
+        "id": 7868292916,
+        "url": "https://github.com/shachenkovakate/ITMOv2/issues/13#issuecomment-7868292916",
+        "body": "Спасибо за обращение! Тип — task. Мы передали его на рассмотрение."
+      }
+    ]
+  },
+  {
+    "expected": "feature",
+    "number": 14,
+    "id": 7122278633,
+    "url": "https://github.com/shachenkovakate/ITMOv2/issues/14",
+    "labels": [
+      "feature-request"
+    ],
+    "comments": [
+      {
+        "id": 7868293021,
+        "url": "https://github.com/shachenkovakate/ITMOv2/issues/14#issuecomment-7868293021",
+        "body": "Спасибо за обращение! Тип — feature. Мы передали его на рассмотрение."
+      }
+    ]
+  },
+  {
+    "expected": "unknown",
+    "number": 15,
+    "id": 7122278823,
+    "url": "https://github.com/shachenkovakate/ITMOv2/issues/15",
+    "labels": [
+      "needs-triage"
+    ],
+    "comments": []
+  }
+]

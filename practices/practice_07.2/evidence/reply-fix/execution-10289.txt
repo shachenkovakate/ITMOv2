@@ -1,0 +1,161 @@
+Browser tab: 24, Title: "▶️ ITMO 7.2 · Обработка Issues - n8n", URL: "https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10289".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 276-328, 337
++							339 container variables
++								340 text Variables and context
++							341 container Reply to issue
++								342 text Reply to issue
++							343 container
++								344 text archived_by [null]
++							345 container
++								346 text archived_at [null]
++							347 container
++								348 text description [null]
++							349 container
++								350 text default false
++							351 container
++								352 text color fbca04
++							353 container
++								354 text name needs-triage
++							355 container
++								356 text url https://api.github.com/repos/shachenkovakate/ITMOv2/labels/needs-triage
++							357 container
++								358 text node_id LA_kwDOUM0lhs8AAAADJc5z7A
++							359 container
++								360 text id 13519188972
++							361 container Label unknown
++								362 text Label unknown
++								363 text 1 item
++							364 container Route type
++								365 text Route type
++							366 container Label bug
++								367 text Label bug
++							368 container Label task
++								369 text Label task
++							370 container Label feature
++								371 text Label feature
++							372 container Execute classifier
++								373 text Execute classifier
++								374 text 1 item
++							375 container Classifier arguments
++								376 text Classifier arguments
++								377 text 1 item
++							378 container Skip processed issue
++								379 text Skip processed issue
++								380 text 1 item
++							381 container Issue context
++								382 text Issue context
++								383 text 1 item
++							384 container Issue opened
++								385 text Issue opened
++								386 text 1 item
++						387 container
++							388 container
++								389 text Resource
++								390 container
++									391 combo box (disabled, collapsed, settable) Value: Row, ID: el-id-542-1673, Secondary Actions: Expand
++									392 image
++							393 container
++								394 text Operation
++								395 container
++									396 combo box (disabled, collapsed, settable) Value: Upsert, ID: el-id-542-1674, Secondary Actions: Expand
++									397 image
++							398 container
++								399 text Data table
++								400 container reka-popover-trigger-v-0-7-298
++									401 container
++										402 combo box (disabled, collapsed, settable) Value: From list, ID: el-id-542-1675, Secondary Actions: Expand
++										403 image
++									404 text field (disabled) Description: Parameter: "dataTableId", Value: bR2zBeKYu4WNVMFM
++							405 container
++								406 text Must Match
++								407 container
++									408 combo box (disabled, collapsed, settable) Value: All Conditions, ID: el-id-542-1676, Secondary Actions: Expand
++									409 image
++							410 text Conditions
++							411 container
++								412 button (expanded) Conditions 1, Secondary Actions: Collapse
++								413 container reka-collapsible-content-v-0-7-24-0
++									414 container
++										415 text Column
++										416 container
++											417 combo box (disabled, collapsed, settable) Value: issue_key (string), ID: el-id-542-1688, Secondary Actions: Expand
++											418 image
++									419 container
++										420 text Condition
++										421 container
++											422 combo box (disabled, collapsed, settable) Value: Equals, ID: el-id-542-1689, Secondary Actions: Expand
++											423 image
++									424 container
++										425 text Value
++										426 container
++											427 image
++											428 container
++												429 text entry area (settable) {{ $('Issue context').first().json.issue_key }}
++													430 text {{ $('Issue context').first().json.issue_key }}
++											431 button Edit Expression
++										432 text shachenkovakate/ITMOv2#15
++							433 text Mapping Column Mode
++							434 container
++								435 combo box (disabled, collapsed, settable) Value: Map Each Column Manually, ID: el-id-542-1677, Secondary Actions: Expand
++								436 image
++							437 text Values to upsert
++							438 button (disabled) Remove column
++							439 container
++								440 text issue_key
++								441 container
++									442 image
++									443 container
++										444 text entry area (settable) {{ $('Issue context').first().json.issue_key }}
++											445 text {{ $('Issue context').first().json.issue_key }}
++									446 button Edit Expression
++								447 text shachenkovakate/ITMOv2#15
++							448 button (disabled) Remove column
++							449 container
++								450 text issue_id
++								451 container
++									452 image
++									453 container
++										454 text entry area (settable) {{ $('Issue context').first().json.issue_id }}
++											455 text {{ $('Issue context').first().json.issue_id }}
++									456 button Edit Expression
++								457 text 7122278823
++							458 button (disabled) Remove column
++							459 container
++								460 text author
++								461 container
++									462 image
++									463 container
++										464 text entry area (settable) {{ $('Issue context').first().json.author }}
++											465 text {{ $('Issue context').first().json.author }}
++									466 button Edit Expression
++								467 text shachenkovakate
++							468 button (disabled) Remove column
++							469 container
++								470 text created_at
++								471 container
++									472 image
++									473 container
++										474 text entry area (settable) {{ $('Issue context').first().json.created_at }}
++											475 text {{ $('Issue context').first().json.created_at }}
++									476 button Edit Expression
++								477 text 2026-12-19T13:52:37Z
++							478 text Options
++							479 link I wish this node would...
++								480 text I wish this node would...
++						481 text 1 item
++							482 container
++								483 text issue_key shachenkovakate/ITMOv2#15
++							484 container
++								485 text issue_id 7122278823
++							486 container
++								487 text author shachenkovakate
++							488 container
++								489 text created_at 2026-12-19T13:52:37Z
++							490 container
++								491 text id 8
++							492 container
++								493 text createdAt 2026-12-19T13:52:43.970Z
++							494 container
++								495 text updatedAt 2026-12-19T13:52:43.970Z
+The focused UI element is 272 button

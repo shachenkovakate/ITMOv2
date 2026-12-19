@@ -1,0 +1,25 @@
+✔ only opened Issues in the configured repo are processed (1.656191ms)
+✔ confidence threshold including exact boundary and structured output (0.51708ms)
+✔ Monday schedule covers exactly seven days and uses Moscow date (0.810729ms)
+✔ aggregation deduplicates labels, excludes PRs and exact end boundary (0.877554ms)
+✔ incomplete search is an error, never a partial report (0.412949ms)
+✔ deltas retain authors who disappeared (0.508722ms)
+✔ email escapes model text and labels simulated baseline clearly (38.742001ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51.181287
+✔ issues.json: reply expression produces valid GitHub JSON for each type and author (10.247386ms)
+✔ issues.verified.json: reply expression produces valid GitHub JSON for each type and author (8.197908ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25.345991

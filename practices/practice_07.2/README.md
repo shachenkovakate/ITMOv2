@@ -13,6 +13,7 @@
 ```bash
 node build-workflows.js
 node tests/issues.test.js
+node tests/reply.test.js
 ```
 
 ## Логика
@@ -27,7 +28,7 @@ Data Table `weekly_issue_stats`: строковые колонки `week_end`, `
 
 ## Проверка
 
-В `evidence/` находятся результаты живых запусков и семи локальных тестов. Подробности и незавершённые проверки — в [REPORT.md](REPORT.md). Предыдущая неделя из `fixtures/previous-week-simulated.csv` **смоделирована** для разрешённой заданием проверки, это не исторические данные GitHub.
+В `evidence/` находятся результаты живых запусков и девяти локальных тестов. Повторная проверка четырёх веток и дедупликации от 19.12.2026 сохранена в `evidence/reply-fix/`. Подробности и незавершённые проверки — в [REPORT.md](REPORT.md), разбор нод для сдачи — в [DEFENSE.md](DEFENSE.md). Предыдущая неделя из `fixtures/previous-week-simulated.csv` **смоделирована** для разрешённой заданием проверки, это не исторические данные GitHub.
 
 ## Ограничения
 

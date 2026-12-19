@@ -1,0 +1,146 @@
+Browser tab: 24, Title: "▶️ ITMO 7.2 · Обработка Issues - n8n", URL: "https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10287".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 279-326, 335
++							337 container variables
++								338 text Variables and context
++							339 container Issue context
++								340 text Issue context
++								341 text 1 item
++							342 container Skip processed issue
++								343 text Skip processed issue
++								344 text 1 item
++							345 container Classifier arguments
++								346 text Classifier arguments
++								347 text 1 item
++							348 container Execute classifier
++								349 text Execute classifier
++								350 text 1 item
++							351 container Label feature
++								352 text Label feature
++								353 text 1 item
++							354 container Label task
++								355 text Label task
++							356 container Label bug
++								357 text Label bug
++							358 container Route type
++								359 text Route type
++							360 container Reply to issue
++								361 text Reply to issue
++								362 text 1 item
+~								273 button Execute previous nodes, Help: Runs the current node. Will also run previous nodes if they have not been run yet
++								363 text to view input data
++							364 container Label unknown
++								365 text Label unknown
++							366 container Issue opened
++								367 text Issue opened
++								368 text 1 item
++						369 container
++							370 container
++								371 text Resource
++								372 container
++									373 combo box (disabled, collapsed, settable) Value: Row, ID: el-id-542-1586, Secondary Actions: Expand
++									374 image
++							375 container
++								376 text Operation
++								377 container
++									378 combo box (disabled, collapsed, settable) Value: Upsert, ID: el-id-542-1587, Secondary Actions: Expand
++									379 image
++							380 container
++								381 text Data table
++								382 container reka-popover-trigger-v-0-7-233
++									383 container
++										384 combo box (disabled, collapsed, settable) Value: From list, ID: el-id-542-1588, Secondary Actions: Expand
++										385 image
++									386 text field (disabled) Description: Parameter: "dataTableId", Value: bR2zBeKYu4WNVMFM
++							387 container
++								388 text Must Match
++								389 container
++									390 combo box (disabled, collapsed, settable) Value: All Conditions, ID: el-id-542-1589, Secondary Actions: Expand
++									391 image
++							392 text Conditions
++							393 container
++								394 button (expanded) Conditions 1, Secondary Actions: Collapse
++								395 container reka-collapsible-content-v-0-7-18-0
++									396 container
++										397 text Column
++										398 container
++											399 combo box (disabled, collapsed, settable) Value: issue_key (string), ID: el-id-542-1601, Secondary Actions: Expand
++											400 image
++									401 container
++										402 text Condition
++										403 container
++											404 combo box (disabled, collapsed, settable) Value: Equals, ID: el-id-542-1602, Secondary Actions: Expand
++											405 image
++									406 container
++										407 text Value
++										408 container
++											409 image
++											410 container
++												411 text entry area (settable) {{ $('Issue context').first().json.issue_key }}
++													412 text {{ $('Issue context').first().json.issue_key }}
++											413 button Edit Expression
++										414 text shachenkovakate/ITMOv2#14
++							415 text Mapping Column Mode
++							416 container
++								417 combo box (disabled, collapsed, settable) Value: Map Each Column Manually, ID: el-id-542-1590, Secondary Actions: Expand
++								418 image
++							419 text Values to upsert
++							420 button (disabled) Remove column
++							421 container
++								422 text issue_key
++								423 container
++									424 image
++									425 container
++										426 text entry area (settable) {{ $('Issue context').first().json.issue_key }}
++											427 text {{ $('Issue context').first().json.issue_key }}
++									428 button Edit Expression
++								429 text shachenkovakate/ITMOv2#14
++							430 button (disabled) Remove column
++							431 container
++								432 text issue_id
++								433 container
++									434 image
++									435 container
++										436 text entry area (settable) {{ $('Issue context').first().json.issue_id }}
++											437 text {{ $('Issue context').first().json.issue_id }}
++									438 button Edit Expression
++								439 text 7122278633
++							440 button (disabled) Remove column
++							441 container
++								442 text author
++								443 container
++									444 image
++									445 container
++										446 text entry area (settable) {{ $('Issue context').first().json.author }}
++											447 text {{ $('Issue context').first().json.author }}
++									448 button Edit Expression
++								449 text shachenkovakate
++							450 button (disabled) Remove column
++							451 container
++								452 text created_at
++								453 container
++									454 image
++									455 container
++										456 text entry area (settable) {{ $('Issue context').first().json.created_at }}
++											457 text {{ $('Issue context').first().json.created_at }}
++									458 button Edit Expression
++								459 text 2026-12-19T13:52:36Z
++							460 text Options
++							461 link I wish this node would...
++								462 text I wish this node would...
++						463 text 1 item
++							464 container
++								465 text issue_key shachenkovakate/ITMOv2#14
++							466 container
++								467 text issue_id 7122278633
++							468 container
++								469 text author shachenkovakate
++							470 container
++								471 text created_at 2026-12-19T13:52:36Z
++							472 container
++								473 text id 7
++							474 container
++								475 text createdAt 2026-12-19T13:52:43.962Z
++							476 container
++								477 text updatedAt 2026-12-19T13:52:43.962Z
+The focused UI element is 275 button

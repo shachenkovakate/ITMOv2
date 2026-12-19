@@ -1,0 +1,26 @@
+[
+  {
+    "expected": "bug",
+    "number": 12,
+    "id": 7122278223,
+    "url": "https://github.com/shachenkovakate/ITMOv2/issues/12"
+  },
+  {
+    "expected": "task",
+    "number": 13,
+    "id": 7122278443,
+    "url": "https://github.com/shachenkovakate/ITMOv2/issues/13"
+  },
+  {
+    "expected": "feature",
+    "number": 14,
+    "id": 7122278633,
+    "url": "https://github.com/shachenkovakate/ITMOv2/issues/14"
+  },
+  {
+    "expected": "unknown",
+    "number": 15,
+    "id": 7122278823,
+    "url": "https://github.com/shachenkovakate/ITMOv2/issues/15"
+  }
+]

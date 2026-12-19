@@ -328,7 +328,7 @@
         "nodeCredentialType": "githubApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({body: \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\" + ($(\"Issue context\").first().json.first_time ? \" Добро пожаловать! Правила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/main/CONTRIBUTING.md\" : \"\")}){{ JSON.stringify({body: \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\" + ($(\"Issue context\").first().json.first_time ? \" Добро пожаловать! Правила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\" : \"\")}) }} }}",
+        "jsonBody": "={{ JSON.stringify({body: \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\" + ($(\"Issue context\").first().json.first_time ? \" Добро пожаловать! Правила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\" : \"\")}) }}",
         "options": {}
       },
       "id": "f4d2a7b3-4332-45aa-a8b2-e020bd4c00a8",
@@ -552,7 +552,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "c8aa34a2-0a9a-440a-a632-f33cb5296f68",
+  "versionId": "382a3f11-5591-4b6e-8713-e9260959b319",
   "meta": {
     "instanceId": "68dbbb4e8fa686c3fd4e9982ade6836edb66976f207553e7ac22df961581c78c"
   },

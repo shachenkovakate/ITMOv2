@@ -1,5 +1,20 @@
 # Отчёт о проверке 7.2
 
+## Актуальная проверка обработки Issues — 19.12.2026
+
+В `Reply to issue` исправлено выражение JSON-тела: вместо двух склеенных шаблонов используется одно выражение `JSON.stringify({body: ...})`. Версия `382a3f11-5591-4b6e-8713-e9260959b319` опубликована в n8n. Экспорт `workflows/issues.verified.json` повторно скачан из n8n; выражение совпадает с переносимым `issues.json`, связи не изменились.
+
+| Issue | Результат | Комментарии | Успешный запуск |
+|---|---|---:|---|
+| [#12](https://github.com/shachenkovakate/ITMOv2/issues/12) | bug | 1 | [10281](https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10281) |
+| [#13](https://github.com/shachenkovakate/ITMOv2/issues/13) | task | 1 | [10282](https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10282) |
+| [#14](https://github.com/shachenkovakate/ITMOv2/issues/14) | feature-request | 1 | [10287](https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10287) |
+| [#15](https://github.com/shachenkovakate/ITMOv2/issues/15) | needs-triage | 0 | [10289](https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10289) |
+
+GitHub API подтвердил точные лейблы, количество и тексты комментариев. В `processed_issues` теперь восемь записей: четыре прежних и четыре новых. После повторной доставки исходного webhook `opened` для #12 запуск [10298](https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10298) завершился за 241 мс на `Skip processed issue`, без выходных данных; комментарий остался один. Доказательства: `evidence/reply-fix/`.
+
+Локально проходят 9/9 тестов. Два новых теста исполняют выражение ответа из переносимого и фактического экспортов для bug/task/feature, с приветствием нового автора и без него, и проверяют обход комментария веткой unknown. Приветствие проверено локально; живого теста от стороннего автора не было. Недельный сценарий в этой проверке не менялся и повторно письмо не отправлялось; его подтверждённый запуск описан ниже.
+
 ## Реальные Issues
 
 | Issue | Тип | Лейбл | Комментарии |

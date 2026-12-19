@@ -1,0 +1,44 @@
+✔ PR open starts primary review with stable PR identity (1.983244ms)
+✔ close, synchronize and reopen do not start automatic review (0.222169ms)
+✔ both exact commands select different models (0.196746ms)
+✔ ordinary issue, unrelated text, bots and another repository are ignored (0.2007ms)
+✔ identical models are rejected (0.315637ms)
+✔ one anchor per hunk uses real line numbers (0.641725ms)
+✔ deletion-only hunk attaches to old side (0.203312ms)
+✔ new file and rename use new filename (0.172409ms)
+✔ quoted UTF-8 filenames are decoded (0.35212ms)
+✔ diff content resembling file headers is still changed code (0.290527ms)
+✔ file boundaries reset line mapping (0.212117ms)
+✔ binary diff has no fabricated comments (0.13517ms)
+✔ review payload binds every hunk and commit (1.900679ms)
+✔ partial or empty model responses prevent publication (0.245633ms)
+✔ workflow gates primary before LLM and records only after publication (1.128565ms)
+✔ whole-diff prompt preserves every byte and includes a stable block catalogue (0.374712ms)
+✔ size limit rejects instead of silently truncating (0.304329ms)
+✔ empty and binary-only diff are rejected before the model (0.206262ms)
+✔ mixed text and binary changes are rejected rather than called a complete review (0.107046ms)
+✔ more than 60 hunks are rejected before the model (0.234475ms)
+✔ unknown ID is rejected (0.204696ms)
+✔ duplicate ID is rejected even when total count matches (0.133231ms)
+✔ string ID is rejected without coercion (0.124653ms)
+✔ model cannot supply file paths or line numbers (0.218935ms)
+✔ whitespace and oversized comments are rejected (0.163675ms)
+✔ malformed, fenced JSON and non-object responses are rejected (0.264549ms)
+✔ summary and unexpected root keys are validated (0.226976ms)
+✔ empty trusted catalogue cannot publish a fabricated review (0.099556ms)
+✔ total output budget is enforced (0.314187ms)
+✔ too many or missing comments are rejected (0.198856ms)
+✔ model order never changes file and line ownership (0.244844ms)
+✔ generated flow makes one call for all hunks and deduplicates only primary (3.094445ms)
+✔ invalid model JSON prevents publication and table write (0.379962ms)
+✔ failed GitHub publication never marks PR as reviewed (0.376741ms)
+✔ closed event exits before model and GitHub requests (0.148645ms)
+✔ whole-diff workflow has one item, no automatic model retries or agent loop (0.268587ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26.527796

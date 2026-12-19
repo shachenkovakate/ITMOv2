@@ -1,0 +1,62 @@
+[
+  {
+    "id": 4987589761,
+    "body": "### 🔎 Блок 1\n\nСерьёзность: высокая. Докстринг обещает вернуть 0 для пустого списка, но реализация `return sum(scores) / len(scores)` при `scores=[]` выбросит `ZeroDivisionError`. Также при `scores=None` будет `TypeError` (если это допустимый вход — стоит явно валидировать). Исправление: добавить проверку: `if not scores: return 0` (или `return 0.0`), далее считать среднее. Тесты: `average_score([]) == 0`, `average_score([1,2,3]) == 2`.\n\n---\n*AI-ревью · openai/gpt-5.2 · whole-diff-v2*",
+    "html_url": "https://github.com/shachenkovakate/ITMOv2/pull/10#discussion_r4987589761",
+    "path": "review_demo_v2/average.py",
+    "line": 1,
+    "side": "RIGHT",
+    "pull_request_review_id": 6423224974,
+    "commit_id": "b7bbe19fdc85df9d07cb3eedcbbb236c441f727c"
+  },
+  {
+    "id": 4987589763,
+    "body": "### 🔎 Блок 2\n\nСерьёзность: средняя. Оффбай-ван в срезе: `items[:page_size - 1]` вернёт на один элемент меньше ожидаемого. При `page_size=1` вернёт пустой список вместо первого элемента. Исправление: `return items[:page_size]`. Если нужно поведение для `page_size<=0`, явно определить (например, возвращать `[]` при `page_size<=0`). Тесты: `first_page([1,2,3],2)==[1,2]`, `first_page([1],1)==[1]`, `first_page([1,2],0)==[]` (если так задумано).\n\n---\n*AI-ревью · openai/gpt-5.2 · whole-diff-v2*",
+    "html_url": "https://github.com/shachenkovakate/ITMOv2/pull/10#discussion_r4987589763",
+    "path": "review_demo_v2/pagination.py",
+    "line": 1,
+    "side": "RIGHT",
+    "pull_request_review_id": 6423224974,
+    "commit_id": "b7bbe19fdc85df9d07cb3eedcbbb236c441f727c"
+  },
+  {
+    "id": 4987589766,
+    "body": "### 🔎 Блок 3\n\nСерьёзность: высокая (межфайловая регрессия). `average_score` определена как `average_score(scores)`, но вызывается как `average_score(values=scores)`, что приведёт к `TypeError: average_score() got an unexpected keyword argument 'values'`. Исправление: заменить на `average_score(scores)` или `average_score(scores=scores)`. После исправления полезно покрыть интеграционным тестом: `score_report([1,2]) == {\"average\": 1.5}` и `score_report([]) == {\"average\": 0}` (с учётом правки в average.py).\n\n---\n*AI-ревью · openai/gpt-5.2 · whole-diff-v2*",
+    "html_url": "https://github.com/shachenkovakate/ITMOv2/pull/10#discussion_r4987589766",
+    "path": "review_demo_v2/report.py",
+    "line": 1,
+    "side": "RIGHT",
+    "pull_request_review_id": 6423224974,
+    "commit_id": "b7bbe19fdc85df9d07cb3eedcbbb236c441f727c"
+  },
+  {
+    "id": 4987598144,
+    "body": "### 🔎 Блок 1\n\nСерьёзная ошибка: функция average_score для пустого списка вызывает деление на ноль, что противоречит описанию docstring и приведёт к возникновению исключения ZeroDivisionError. Причина — отсутствие проверки на пустой список. Предлагаемое исправление:\n```python\ndef average_score(scores):\n    \"\"\"Вернуть средний балл. Для пустого списка вернуть 0.\"\"\"\n    if not scores:\n        return 0\n    return sum(scores) / len(scores)\n```\nРекомендуется дополнительно протестировать поведение функции при пустом, одном и нескольких значениях.\n\n---\n*AI-ревью · openai/gpt-4.1 · whole-diff-v2*",
+    "html_url": "https://github.com/shachenkovakate/ITMOv2/pull/10#discussion_r4987598144",
+    "path": "review_demo_v2/average.py",
+    "line": 1,
+    "side": "RIGHT",
+    "pull_request_review_id": 6423234075,
+    "commit_id": "b7bbe19fdc85df9d07cb3eedcbbb236c441f727c"
+  },
+  {
+    "id": 4987598147,
+    "body": "### 🔎 Блок 2\n\nЛогическая ошибка средней серьёзности: функция first_page возвращает `items[:page_size - 1]`, что возвращает на один элемент меньше, чем запрошено. Обычно slice должен быть `items[:page_size]` для корректного поведения. Причина — неверное вычисление индекса окончания среза. Исправление:\n```python\nreturn items[:page_size]\n```\nРекомендуется протестировать функцию с page_size = 0, 1, и значением, превышающим длину списка.\n\n---\n*AI-ревью · openai/gpt-4.1 · whole-diff-v2*",
+    "html_url": "https://github.com/shachenkovakate/ITMOv2/pull/10#discussion_r4987598147",
+    "path": "review_demo_v2/pagination.py",
+    "line": 1,
+    "side": "RIGHT",
+    "pull_request_review_id": 6423234075,
+    "commit_id": "b7bbe19fdc85df9d07cb3eedcbbb236c441f727c"
+  },
+  {
+    "id": 4987598150,
+    "body": "### 🔎 Блок 3\n\nСерьёзная межфайловая ошибка: в вызове average_score передаётся аргумент с именем values, тогда как функция ожидает scores. Это приведёт к TypeError. Причина — несоответствие интерфейса при импорте функции. Необходимо изменить вызов:\n```python\nreturn {\"average\": average_score(scores=scores)}\n```\nТакже стоит протестировать функцию score_report с типичными сценариями, включая пустой список.\n\n---\n*AI-ревью · openai/gpt-4.1 · whole-diff-v2*",
+    "html_url": "https://github.com/shachenkovakate/ITMOv2/pull/10#discussion_r4987598150",
+    "path": "review_demo_v2/report.py",
+    "line": 1,
+    "side": "RIGHT",
+    "pull_request_review_id": 6423234075,
+    "commit_id": "b7bbe19fdc85df9d07cb3eedcbbb236c441f727c"
+  }
+]

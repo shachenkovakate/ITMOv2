@@ -1,0 +1,38 @@
+diff --git a/review_demo_v2/average.py b/review_demo_v2/average.py
+new file mode 100644
+index 000000000..fcc657656
+--- /dev/null
++++ b/review_demo_v2/average.py
+@@ -0,0 +1,6 @@
++"""Учебный пример для проверки AI-ревью. Не используется приложением."""
++
++
++def average_score(scores):
++    """Вернуть средний балл. Для пустого списка вернуть 0."""
++    return sum(scores) / len(scores)
+diff --git a/review_demo_v2/pagination.py b/review_demo_v2/pagination.py
+new file mode 100644
+index 000000000..21573d5d8
+--- /dev/null
++++ b/review_demo_v2/pagination.py
+@@ -0,0 +1,6 @@
++"""Учебный пример для проверки AI-ревью. Не используется приложением."""
++
++
++def first_page(items, page_size):
++    """Вернуть первые page_size элементов списка."""
++    return items[:page_size - 1]
+diff --git a/review_demo_v2/report.py b/review_demo_v2/report.py
+new file mode 100644
+index 000000000..508743aa0
+--- /dev/null
++++ b/review_demo_v2/report.py
+@@ -0,0 +1,8 @@
++"""Учебный пример межфайловой ошибки. Не используется приложением."""
++
++from .average import average_score
++
++
++def score_report(scores):
++    """Вернуть средний балл для отчёта, используя общую функцию."""
++    return {"average": average_score(values=scores)}

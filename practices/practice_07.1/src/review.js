@@ -65,14 +65,50 @@ function parseDiff(diff) {
   return hunks.filter(h => h.anchor).map((h,i) => ({...h, hunk_id:i+1}));
 }
 
-function assembleReview(context, hunks, outputs) {
-  if (hunks.length !== outputs.length || !hunks.length) throw Error('Incomplete hunk review');
-  const comments = hunks.map((h,i) => {
-    const text = outputs[i].trim();
-    if (!text || text.length > 20000) throw Error('Empty or oversized model response');
-    return {path:h.path, ...h.anchor, body:`### 🔎 Блок ${h.hunk_id}\n\n${text}\n\n---\n*AI-ревью · ${context.model}*`};
-  });
-  return {commit_id:context.head_sha, event:'COMMENT',
-    body:`## 🔎 Ревью изменений\n\n| Параметр | Значение |\n|---|---|\n| Модель | ${context.model} |\n| Блоков проверено | ${hunks.length} |\n| Коммит | \`${context.head_sha.slice(0,7)}\` |\n\nЗамечания прикреплены к изменённым строкам. Проверьте рекомендации перед применением.`, comments};
+// Keep the full raw diff intact. The catalogue only maps IDs to text hunks.
+function prepareWholeDiff(diff) {
+  if (typeof diff !== 'string' || !diff.trim()) throw Error('Empty diff');
+  if (diff.length > 60000) throw Error('PR too large: maximum 60000 characters. Split the PR; nothing was truncated.');
+  if (/^(?:GIT binary patch|Binary files .* differ)$/m.test(diff)) throw Error('Binary changes are unsupported; separate them from this text review.');
+  const hunks = parseDiff(diff);
+  if (!hunks.length) throw Error('No text hunks to review');
+  if (hunks.length > 60) throw Error('PR too large: maximum 60 hunks. Split the PR.');
+  const catalogue = hunks.map(h => ({hunk_id:h.hunk_id, path:h.path, header:h.patch.split('\n')[0]}));
+  return {hunks, prompt:JSON.stringify({hunks:catalogue, diff})};
 }
-module.exports = {normalizeEvent, parseDiff, assembleReview};
+
+// Model-provided paths and line numbers are forbidden. Only trusted anchors are used.
+function validateModelReview(raw, hunks) {
+  const fail = message => { throw Error('Invalid model review: '+message); };
+  if (typeof raw !== 'string' || raw.length > 100000) fail('expected a JSON string up to 100000 characters');
+  let value;
+  try { value = JSON.parse(raw); } catch { fail('response is not valid JSON'); }
+  const exactKeys = (v, keys) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === keys.length && keys.every(k => Object.hasOwn(v,k));
+  if (!exactKeys(value,['summary','comments'])) fail('expected only summary and comments');
+  if (typeof value.summary !== 'string' || !value.summary.trim() || value.summary.length > 2000) fail('invalid summary');
+  if (!Array.isArray(value.comments) || value.comments.length !== hunks.length || !hunks.length) fail('one comment per hunk is required');
+  const expected = new Set(hunks.map(h => h.hunk_id));
+  if (expected.size !== hunks.length) fail('duplicate trusted hunk IDs');
+  const byId = new Map();
+  let size = value.summary.length;
+  for (const comment of value.comments) {
+    if (!exactKeys(comment,['hunk_id','body'])) fail('comment must contain only hunk_id and body');
+    if (!Number.isSafeInteger(comment.hunk_id) || !expected.has(comment.hunk_id)) fail('unknown or invalid hunk ID');
+    if (byId.has(comment.hunk_id)) fail('duplicate hunk ID');
+    if (typeof comment.body !== 'string' || !comment.body.trim() || comment.body.length > 4000) fail('empty or oversized comment');
+    size += comment.body.length;
+    byId.set(comment.hunk_id,comment.body.trim());
+  }
+  if (size > 50000) fail('total response is too large');
+  // Reorder by our catalogue, never by model response order.
+  return {summary:value.summary.trim(), comments:hunks.map(h=>({hunk_id:h.hunk_id,body:byId.get(h.hunk_id)}))};
+}
+
+function assembleReview(context, hunks, raw) {
+  const result = validateModelReview(raw,hunks);
+  const comments = hunks.map((h,i) => ({path:h.path, ...h.anchor,
+    body:`### 🔎 Блок ${h.hunk_id}\n\n${result.comments[i].body}\n\n---\n*AI-ревью · ${context.model} · whole-diff-v2*`}));
+  return {commit_id:context.head_sha, event:'COMMENT',
+    body:`## 🔎 Ревью всего diff\n\n${result.summary}\n\n| Параметр | Значение |\n|---|---|\n| Модель | ${context.model} |\n| Блоков проверено | ${hunks.length} |\n| Анализ | Весь diff одним запросом |\n| Коммит | \`${context.head_sha.slice(0,7)}\` |\n\nАдреса комментариев определены кодом по ID блоков. Рекомендации требуют проверки человеком.\n\n*whole-diff-v2*`, comments};
+}
+module.exports = {normalizeEvent, parseDiff, prepareWholeDiff, validateModelReview, assembleReview};

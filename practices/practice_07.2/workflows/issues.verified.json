@@ -18,13 +18,13 @@
         ],
         "options": {}
       },
-      "id": "64862a64-0f4b-46c1-a00d-3eac40dbae34",
+      "id": "81c7f73e-9547-41a4-b80a-b3142af541e7",
       "name": "Issue opened",
       "type": "n8n-nodes-base.githubTrigger",
       "typeVersion": 1,
       "position": [
-        1200,
-        672
+        592,
+        416
       ],
       "webhookId": "itmo-7-2-issues-kate",
       "credentials": {
@@ -38,13 +38,13 @@
       "parameters": {
         "jsCode": "function normalizeIssue(event, repository) {\n  const b=event.body??event;\n  if(b.action!=='opened'||!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;\n  return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,author_association:b.issue.author_association};\n}\nconst issue=normalizeIssue($input.first().json,'shachenkovakate/ITMOv2');return issue?[{json:issue}]:[];"
       },
-      "id": "9c2f9d45-ea10-4a94-9cc3-51c908b119d7",
+      "id": "016ea133-d96b-403a-afe4-b30859c74a2f",
       "name": "Issue context",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1440,
-        672
+        832,
+        416
       ]
     },
     {
@@ -65,26 +65,26 @@
           ]
         }
       },
-      "id": "4ff02db4-9861-4fcb-bd8d-dfb224c231cb",
+      "id": "e350ad79-9bec-480a-9d2d-ae04faf82870",
       "name": "Skip processed issue",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1680,
-        672
+        1072,
+        416
       ]
     },
     {
       "parameters": {
         "jsCode": "return [{json:{title:$json.title,body:$json.body}}];"
       },
-      "id": "59d1fe25-d2f3-4be4-a51d-088f537b1a83",
+      "id": "8061aaae-e38a-4bd6-88e7-95ad992b2339",
       "name": "Classifier arguments",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2400,
-        672
+        1792,
+        416
       ]
     },
     {
@@ -106,14 +106,15 @@
           "waitForSubWorkflow": true
         }
       },
-      "id": "aa256c1a-2d3e-41f9-8b30-4d91c025cd67",
+      "id": "eb2b3777-245c-45fb-93f0-b8b7e3e22fda",
       "name": "Execute classifier",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2624,
-        672
-      ]
+        2016,
+        416
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -215,13 +216,13 @@
         },
         "options": {}
       },
-      "id": "81ae1924-4fc3-4749-ac6d-b8f613efdf6a",
+      "id": "065ed0de-a92c-4fc0-90b6-496f4a7588e9",
       "name": "Route type",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        2848,
-        672
+        2240,
+        384
       ]
     },
     {
@@ -235,13 +236,13 @@
         "jsonBody": "={{ JSON.stringify({labels:['bug', ...(true && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
         "options": {}
       },
-      "id": "d35c4dd7-0f1a-421a-816d-00e1d325bfa0",
+      "id": "fa053f90-beb3-460d-ae99-940da4522006",
       "name": "Label bug",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3088,
-        512
+        2480,
+        256
       ],
       "credentials": {
         "githubApi": {
@@ -261,13 +262,13 @@
         "jsonBody": "={{ JSON.stringify({labels:['task', ...(true && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
         "options": {}
       },
-      "id": "0e2d2fd4-c2f2-4564-a19a-11e540e8681a",
+      "id": "e6152bc1-5c3f-4f7e-980e-157b2f9d5338",
       "name": "Label task",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3088,
-        672
+        2480,
+        400
       ],
       "credentials": {
         "githubApi": {
@@ -287,13 +288,13 @@
         "jsonBody": "={{ JSON.stringify({labels:['feature-request', ...(true && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
         "options": {}
       },
-      "id": "bff40c0b-cef5-45fa-ae62-daf17a9f1890",
+      "id": "adefc756-be23-41ef-adc9-e3d13718440a",
       "name": "Label feature",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3088,
-        848
+        2480,
+        544
       ],
       "credentials": {
         "githubApi": {
@@ -313,13 +314,13 @@
         "jsonBody": "={{ JSON.stringify({labels:['needs-triage', ...(false && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
         "options": {}
       },
-      "id": "bf1aade9-3c03-41ce-a7cf-eb2b97769806",
+      "id": "79bb293f-e5ce-4af4-95a3-9d8e9204c7c3",
       "name": "Label unknown",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3088,
-        1008
+        2480,
+        688
       ],
       "credentials": {
         "githubApi": {
@@ -339,13 +340,13 @@
         "jsonBody": "={{ JSON.stringify({body: ($(\"Welcome context\").first().json.first_time ? \"Добро пожаловать!\\nПравила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\\n\\n\" : \"\") + \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\"}) }}",
         "options": {}
       },
-      "id": "6f03e101-02f5-44f7-a092-191ae52830c9",
+      "id": "a4065e14-030a-4a4e-a497-76d05c4471c2",
       "name": "Reply to issue",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3344,
-        672
+        2736,
+        400
       ],
       "credentials": {
         "githubApi": {
@@ -427,29 +428,29 @@
         },
         "options": {}
       },
-      "id": "700c925a-1ece-4e4a-ac77-a5d7dba6cd03",
+      "id": "918b382c-629d-4dd9-a64c-b0d3e80ae34a",
       "name": "Record issue",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        3584,
-        672
+        2976,
+        400
       ]
     },
     {
       "parameters": {
         "content": "## Обращение → классификация → ответ\nТолько opened. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nПервое Issue автора определяется по истории GitHub, включая закрытые Issues; PR исключены.\nПриветствие и правила — только при первом Issue.\nData Table исключает повторную обработку.",
-        "height": 400,
-        "width": 1500,
+        "height": 192,
+        "width": 684,
         "color": 5
       },
-      "id": "a4079834-4ef0-49ce-865c-b5074e9ab8b2",
+      "id": "be5a1b7b-4e94-482f-89a6-a7697cd395b1",
       "name": "Logic",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1200,
-        208
+        592,
+        176
       ]
     },
     {
@@ -505,13 +506,13 @@
           }
         }
       },
-      "id": "3a1855d7-9e77-4f73-aa24-178266efe8fd",
+      "id": "a9eab6ed-9908-4d39-8cf1-791490f9a8a1",
       "name": "Get author issues",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1920,
-        672
+        1312,
+        416
       ],
       "credentials": {
         "githubApi": {
@@ -524,13 +525,82 @@
       "parameters": {
         "jsCode": "function welcomeContext(issue, pages) {\n  // Use GitHub history, including closed Issues; a PR is not an Issue here.\n  if (!pages.length || pages.some(p => p.statusCode !== 200 || !Array.isArray(p.body)))\n    throw Error('Cannot verify author issue history');\n  if (pages.at(-1).body.length >= 100 || pages.slice(0, -1).some(p => p.body.length !== 100))\n    throw Error('Incomplete author issue history');\n  const history = pages.flatMap(p => p.body).filter(i => !i.pull_request);\n  if (history.some(i => !Number.isInteger(i.number) || !Number.isFinite(Date.parse(i.created_at)) ||\n      i.user?.login?.toLowerCase() !== issue.author.toLowerCase()))\n    throw Error('Invalid author issue history');\n  // A known earlier Issue is enough to rule out a welcome even if GitHub has not listed the new Issue yet.\n  if (!history.some(i => i.number <= issue.number))\n    throw Error('Current Issue is missing from author history');\n  history.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.number - b.number);\n  return {...issue, first_time: history[0].number === issue.number, first_issue_number: history[0].number};\n}\nreturn [{json:welcomeContext($('Issue context').first().json,$input.all().map(i=>i.json))}];"
       },
-      "id": "2a41b297-96c0-4ee6-9f69-7032ddc95575",
+      "id": "9c930195-2989-4368-b32d-daa6799f26c4",
       "name": "Welcome context",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2160,
-        672
+        1552,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "function buildFailureComment({context, stage, error, executionId}) {\n  if (context?.repository !== 'shachenkovakate/ITMOv2' || !Number.isSafeInteger(context.number) || context.number < 1)\n    throw Error('Cannot notify: no validated Issue identity');\n  if (stage !== 'Execute classifier') throw Error('Cannot notify: unsupported failure stage');\n  const message = typeof error === 'string' ? error : typeof error?.message === 'string' ? error.message : '';\n  const status = Number(error?.statusCode ?? error?.httpCode ?? error?.status);\n  let reason = 'Не удалось выполнить автоматическую классификацию обращения.';\n  if (status === 401 || status === 403 || /\\b(401|403)\\b|unauthori[sz]ed|forbidden|invalid api key/i.test(message))\n    reason = 'Не удалось получить доступ к сервису классификации. Владельцу workflow нужно проверить подключение.';\n  else if (status === 429 || /\\b429\\b|rate.?limit|too many requests/i.test(message))\n    reason = 'Сервис классификации временно ограничил число запросов.';\n  else if (/timed?\\s*out|timeout|ETIMEDOUT/i.test(message))\n    reason = 'Сервис классификации не ответил за отведённое время.';\n  else if (/parser|parse|output.*format|invalid classifier confidence|schema|structured output/i.test(message))\n    reason = 'Ответ модели не прошёл проверку формата.';\n  const run = /^\\d+$/.test(String(executionId)) ? String(executionId) : 'не определён';\n  const body = `## ⚠️ Не удалось классифицировать Issue\\n\\n${reason}\\n\\nIssue сохранено в GitHub, но автоматическая обработка не завершена. Лейбл типа и обычный ответ в этом запуске не публиковались; запись об успешной обработке не добавлена.\\n\\n**Что делать:** попросите владельца workflow проверить ошибку в n8n. После устранения причины повторно доставьте исходное событие opened этого Issue через Redeliver в настройках webhook GitHub. Закрывать и заново открывать Issue не нужно.\\n\\nНомер запуска n8n: \\`${run}\\`.\\n\\n<!-- itmo-issue-failure:${run} -->`;\n  return {repository:context.repository,number:context.number,body,\n    failure_message:`Issue classification failed at Execute classifier; execution ${run}.`};\n}\nreturn [{json:buildFailureComment({context:$('Issue context').first().json,stage:$prevNode.name,error:$input.first().json.error,executionId:$execution.id})}];"
+      },
+      "id": "e2125b94-a0dc-428a-bac4-33e6218d7504",
+      "name": "Build failure comment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.github.com/repos/{{ $json.repository }}/issues/{{ $json.number }}/comments",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({body:$json.body}) }}",
+        "options": {}
+      },
+      "id": "7e9be6cc-34fa-46fe-bfeb-ab35a14bbaaa",
+      "name": "Publish failure comment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        1024
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "4O8jqJaRUiPW7mXF",
+          "name": "GitHub account 9"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $('Build failure comment').first().json.failure_message + ($json.html_url ? ' Failure comment published.' : ' Failure comment could not be published; inspect Publish failure comment.') }}"
+      },
+      "id": "c04ec832-eb08-447d-97bb-ca825c92cd55",
+      "name": "Finish with error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2720,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Если классификация не удалась\nПонятный комментарий в Issue с причиной и следующим шагом.\nЗапись в processed_issues не добавляется. После уведомления запуск завершается со статусом Error.\nОшибка уведомления не запускает повторную отправку.",
+        "height": 400,
+        "width": 1080,
+        "color": 5
+      },
+      "id": "5e936ac0-1223-4fcf-9c3c-ef0de5648c1a",
+      "name": "Failure note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1984,
+        832
       ]
     }
   ],
@@ -664,6 +734,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Build failure comment",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -699,6 +776,35 @@
           }
         ]
       ]
+    },
+    "Build failure comment": {
+      "main": [
+        [
+          {
+            "node": "Publish failure comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish failure comment": {
+      "main": [
+        [
+          {
+            "node": "Finish with error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finish with error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -706,7 +812,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "4167a07d-8606-46ca-acd3-167774a45f29",
+  "versionId": "570c0a64-66e1-4bf7-b776-018b19d8f40e",
   "meta": {
     "instanceId": "68dbbb4e8fa686c3fd4e9982ade6836edb66976f207553e7ac22df961581c78c"
   },

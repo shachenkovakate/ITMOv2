@@ -1,0 +1,12 @@
+Browser tab: 24, Title: "▶️ ITMO 7.2 · Обработка Issues - n8n", URL: "https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10307".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
++							324 text 1 item
++							325 text 1 item
++							326 text 1 item
++							327 text 1 item
++							328 text 1 item
++							329 text 1 item
++							330 text 1 item
++							331 text 1 item
++							332 text 1 item
+The focused UI element is 304 row (selected, collapsed) Finish with error, Secondary Actions: Expand

@@ -1,0 +1,55 @@
+Browser tab: 28, Title: "Data tables > processed_issues - n8n", URL: "https://n8n-itmo.cyrweb.ru/projects/OozpLkeZ8QUFySoJ/datatables/bR2zBeKYu4WNVMFM".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 199-215
++						199 row (selectable) Press Space to toggle row selection (unchecked) 10 shachenkovakate/ITMOv2#17 7124212394 shachenkovakate 2026-12-19T16:25:57Z 2026-12-19T19:29:07.183+03:00 2026-12-19T19:29:07.183+03:00
++							200 cell
++								201 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-153-input
++							202 cell
++								203 text 10
++							204 cell
++								205 text shachenkovakate/ITMOv2#17
++							206 cell
++								207 text 7124212394
++							208 cell
++								209 text shachenkovakate
++							210 cell
++								211 text 2026-12-19T16:25:57Z
++							212 cell
++								213 text 2026-12-19T19:29:07.183+03:00
++							214 cell
++								215 text 2026-12-19T19:29:07.183+03:00
++						216 row (selectable) Press Space to toggle row selection (unchecked) 11 shachenkovakate/ITMOv2#18 7124249986 shachenkovakate 2026-12-19T16:29:03Z 2026-12-19T19:30:55.798+03:00 2026-12-19T19:30:55.798+03:00
++							217 cell
++								218 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-164-input
++							219 cell
++								220 text 11
++							221 cell
++								222 text shachenkovakate/ITMOv2#18
++							223 cell
++								224 text 7124249986
++							225 cell
++								226 text shachenkovakate
++							227 cell
++								228 text 2026-12-19T16:29:03Z
++							229 cell
++								230 text 2026-12-19T19:30:55.798+03:00
++							231 cell
++								232 text 2026-12-19T19:30:55.798+03:00
++					233 row (selectable) Add Row
++						234 cell
++						235 cell
++							236 button Add Row
++						237 cell
++						238 cell
++						239 cell
++						240 cell
++						241 cell
++						242 cell
++				243 text Total 11
++				244 container
++					245 button (disabled) Previous page
++					246 button Page 1
++					247 button (disabled) Next page
++				248 combo box (collapsed) Description: Page size, Value: 20/page, Secondary Actions: Expand
++					249 text 20/page
+The focused UI element is 1 AXWebArea Data tables > processed_issues - n8n, URL: n8n-itmo.cyrweb.ru/projects/OozpLkeZ8QUFySoJ/datatables/bR2zBeKYu4WNVMFM

@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const lib=require('./src/issues');
+const {buildFailureComment}=require('./src/failure');
 const verified=JSON.parse(fs.readFileSync(path.join(__dirname,'../practice_07.1/workflows/review-assistant.verified.json')));
 const github=verified.nodes.find(n=>n.name==='Get PR').credentials;
 const openai=verified.nodes.find(n=>n.name==='Selected chat model').credentials;
@@ -49,6 +50,15 @@ add('Record issue','n8n-nodes-base.dataTable',1,{resource:'row',operation:'upser
 link('Issue opened','Issue context');link('Issue context','Skip processed issue');link('Skip processed issue','Get author issues');link('Get author issues','Welcome context');link('Welcome context','Classifier arguments');link('Classifier arguments','Execute classifier');link('Execute classifier','Route type');link('Reply to issue','Record issue');
 note('Logic','## Обращение → классификация → ответ\nТолько opened. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nПервое Issue автора определяется по истории GitHub, включая закрытые Issues; PR исключены.\nПриветствие и правила — только при первом Issue.\nData Table исключает повторную обработку.',0,-460,1500);
 for(const n of w.nodes) if(!['Issue opened','Issue context','Skip processed issue','Get author issues','Welcome context','Logic'].includes(n.name)) n.position[0]+=480;
+w.nodes.find(n=>n.name==='Execute classifier').onError='continueErrorOutput';
+code('Build failure comment',`${buildFailureComment}\nreturn [{json:buildFailureComment({context:$('Issue context').first().json,stage:$prevNode.name,error:$input.first().json.error,executionId:$execution.id})}];`,1460,640);
+http('Publish failure comment','=https://api.github.com/repos/{{ $json.repository }}/issues/{{ $json.number }}/comments',{method:'POST',sendBody:true,specifyBody:'json',jsonBody:'={{ JSON.stringify({body:$json.body}) }}'},1780,640);
+w.nodes.find(n=>n.name==='Publish failure comment').onError='continueErrorOutput';
+add('Finish with error','n8n-nodes-base.stopAndError',1,{errorMessage:"={{ $('Build failure comment').first().json.failure_message + ($json.html_url ? ' Failure comment published.' : ' Failure comment could not be published; inspect Publish failure comment.') }}"},2100,640);
+link('Execute classifier','Build failure comment',1);
+link('Build failure comment','Publish failure comment');
+link('Publish failure comment','Finish with error');link('Publish failure comment','Finish with error',1);
+note('Failure note','## Если классификация не удалась\nПонятный комментарий в Issue с причиной и следующим шагом.\nЗапись в processed_issues не добавляется. После уведомления запуск завершается со статусом Error.\nОшибка уведомления не запускает повторную отправку.',1360,420,1080);
 save('issues.json');
 
 begin('ITMO 7.2 · Недельный отчёт');

@@ -1,0 +1,218 @@
+Browser tab: 28, Title: "Data tables > processed_issues - n8n", URL: "https://n8n-itmo.cyrweb.ru/projects/OozpLkeZ8QUFySoJ/datatables/bR2zBeKYu4WNVMFM".
+1 AXWebArea Data tables > processed_issues - n8n, URL: n8n-itmo.cyrweb.ru/projects/OozpLkeZ8QUFySoJ/datatables/bR2zBeKYu4WNVMFM
+	2 container n8n-app
+		3 container
+			4 container side-menu
+				5 menu bar
+					6 (collapsed) Add new item, Secondary Actions: Expand
+						7 button Add new item
+				8 button Open command palette
+				9 button Description: Toggle sidebar, ID: toggle-sidebar-button
+				10 Description: Overview, ID: home
+				11 Description: Templates, ID: templates
+				12 Description: Help, ID: help
+				13 Description: Settings, ID: settings
+			14 container
+				15 link Description: Personal, Value: n8n-itmo.cyrweb.ru/projects/OozpLkeZ8QUFySoJ
+				16 content list
+					17 text /
+					18 link Description: Data tables, Value: n8n-itmo.cyrweb.ru/projects/OozpLkeZ8QUFySoJ/datatables
+				19 text /
+				20 container
+					21 text processed_issues
+				22 pop up button (collapsed) ID: reka-dropdown-menu-trigger-v-0-13, Secondary Actions: Expand
+				23 pop up button (collapsed) 1, ID: reka-dropdown-menu-trigger-v-0-27, Secondary Actions: Expand
+				24 text field (settable)
+				25 button Add Row
+				26 pop up button (collapsed) Add Column, ID: reka-popover-trigger-v-0-16, Secondary Actions: Expand
+				27 table
+					28 row Column with Header Selection id issue_key issue_id author created_at createdAt updatedAt
+						29 cell
+							30 checkbox (settable, integer) Description: Column with Header Selection, Value: 0, ID: ag-32-input
+						31 cell
+							32 text id
+						33 cell
+							34 text issue_key
+						35 cell
+							36 text issue_id
+						37 cell
+							38 text author
+						39 cell
+							40 text created_at
+						41 cell
+							42 text createdAt
+						43 cell
+							44 text updatedAt
+					45 container
+						46 row (selectable) Press Space to toggle row selection (unchecked) 1 shachenkovakate/ITMOv2#6 7082938885 shachenkovakate 2026-12-17T16:37:53Z 2026-12-17T19:38:01.593+03:00 2026-12-17T19:38:01.593+03:00
+							47 cell
+								48 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-54-input
+							49 cell
+								50 text 1
+							51 cell
+								52 text shachenkovakate/ITMOv2#6
+							53 cell
+								54 text 7082938885
+							55 cell
+								56 text shachenkovakate
+							57 cell
+								58 text 2026-12-17T16:37:53Z
+							59 cell
+								60 text 2026-12-17T19:38:01.593+03:00
+							61 cell
+								62 text 2026-12-17T19:38:01.593+03:00
+						63 row (selectable) Press Space to toggle row selection (unchecked) 2 shachenkovakate/ITMOv2#7 7082999804 shachenkovakate 2026-12-17T16:40:47Z 2026-12-17T19:40:53.413+03:00 2026-12-17T19:40:53.413+03:00
+							64 cell
+								65 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-65-input
+							66 cell
+								67 text 2
+							68 cell
+								69 text shachenkovakate/ITMOv2#7
+							70 cell
+								71 text 7082999804
+							72 cell
+								73 text shachenkovakate
+							74 cell
+								75 text 2026-12-17T16:40:47Z
+							76 cell
+								77 text 2026-12-17T19:40:53.413+03:00
+							78 cell
+								79 text 2026-12-17T19:40:53.413+03:00
+						80 row (selectable) Press Space to toggle row selection (unchecked) 3 shachenkovakate/ITMOv2#8 7083001073 shachenkovakate 2026-12-17T16:40:50Z 2026-12-17T19:40:57.835+03:00 2026-12-17T19:40:57.835+03:00
+							81 cell
+								82 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-76-input
+							83 cell
+								84 text 3
+							85 cell
+								86 text shachenkovakate/ITMOv2#8
+							87 cell
+								88 text 7083001073
+							89 cell
+								90 text shachenkovakate
+							91 cell
+								92 text 2026-12-17T16:40:50Z
+							93 cell
+								94 text 2026-12-17T19:40:57.835+03:00
+							95 cell
+								96 text 2026-12-17T19:40:57.835+03:00
+						97 row (selectable) Press Space to toggle row selection (unchecked) 4 shachenkovakate/ITMOv2#9 7083003136 shachenkovakate 2026-12-17T16:40:56Z 2026-12-17T19:41:02.914+03:00 2026-12-17T19:41:02.914+03:00
+							98 cell
+								99 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-87-input
+							100 cell
+								101 text 4
+							102 cell
+								103 text shachenkovakate/ITMOv2#9
+							104 cell
+								105 text 7083003136
+							106 cell
+								107 text shachenkovakate
+							108 cell
+								109 text 2026-12-17T16:40:56Z
+							110 cell
+								111 text 2026-12-17T19:41:02.914+03:00
+							112 cell
+								113 text 2026-12-17T19:41:02.914+03:00
+						114 row (selectable) Press Space to toggle row selection (unchecked) 5 shachenkovakate/ITMOv2#13 7122278443 shachenkovakate 2026-12-19T13:52:36Z 2026-12-19T16:52:42.678+03:00 2026-12-19T16:52:42.678+03:00
+							115 cell
+								116 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-98-input
+							117 cell
+								118 text 5
+							119 cell
+								120 text shachenkovakate/ITMOv2#13
+							121 cell
+								122 text 7122278443
+							123 cell
+								124 text shachenkovakate
+							125 cell
+								126 text 2026-12-19T13:52:36Z
+							127 cell
+								128 text 2026-12-19T16:52:42.678+03:00
+							129 cell
+								130 text 2026-12-19T16:52:42.678+03:00
+						131 row (selectable) Press Space to toggle row selection (unchecked) 6 shachenkovakate/ITMOv2#12 7122278223 shachenkovakate 2026-12-19T13:52:35Z 2026-12-19T16:52:43.173+03:00 2026-12-19T16:52:43.173+03:00
+							132 cell
+								133 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-109-input
+							134 cell
+								135 text 6
+							136 cell
+								137 text shachenkovakate/ITMOv2#12
+							138 cell
+								139 text 7122278223
+							140 cell
+								141 text shachenkovakate
+							142 cell
+								143 text 2026-12-19T13:52:35Z
+							144 cell
+								145 text 2026-12-19T16:52:43.173+03:00
+							146 cell
+								147 text 2026-12-19T16:52:43.173+03:00
+						148 row (selectable) Press Space to toggle row selection (unchecked) 7 shachenkovakate/ITMOv2#14 7122278633 shachenkovakate 2026-12-19T13:52:36Z 2026-12-19T16:52:43.962+03:00 2026-12-19T16:52:43.962+03:00
+							149 cell
+								150 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-120-input
+							151 cell
+								152 text 7
+							153 cell
+								154 text shachenkovakate/ITMOv2#14
+							155 cell
+								156 text 7122278633
+							157 cell
+								158 text shachenkovakate
+							159 cell
+								160 text 2026-12-19T13:52:36Z
+							161 cell
+								162 text 2026-12-19T16:52:43.962+03:00
+							163 cell
+								164 text 2026-12-19T16:52:43.962+03:00
+						165 row (selectable) Press Space to toggle row selection (unchecked) 8 shachenkovakate/ITMOv2#15 7122278823 shachenkovakate 2026-12-19T13:52:37Z 2026-12-19T16:52:43.970+03:00 2026-12-19T16:52:43.970+03:00
+							166 cell
+								167 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-131-input
+							168 cell
+								169 text 8
+							170 cell
+								171 text shachenkovakate/ITMOv2#15
+							172 cell
+								173 text 7122278823
+							174 cell
+								175 text shachenkovakate
+							176 cell
+								177 text 2026-12-19T13:52:37Z
+							178 cell
+								179 text 2026-12-19T16:52:43.970+03:00
+							180 cell
+								181 text 2026-12-19T16:52:43.970+03:00
+						182 row (selectable) Press Space to toggle row selection (unchecked) 9 shachenkovakate/ITMOv2#16 7123517205 shachenkovakate 2026-12-19T15:32:31Z 2026-12-19T18:35:01.291+03:00 2026-12-19T18:35:01.291+03:00
+							183 cell
+								184 checkbox (settable, integer) Description: Press Space to toggle row selection (unchecked), Value: 0, ID: ag-142-input
+							185 cell
+								186 text 9
+							187 cell
+								188 text shachenkovakate/ITMOv2#16
+							189 cell
+								190 text 7123517205
+							191 cell
+								192 text shachenkovakate
+							193 cell
+								194 text 2026-12-19T15:32:31Z
+							195 cell
+								196 text 2026-12-19T18:35:01.291+03:00
+							197 cell
+								198 text 2026-12-19T18:35:01.291+03:00
+					199 row (selectable) Add Row
+						200 cell
+						201 cell
+							202 button Add Row
+						203 cell
+						204 cell
+						205 cell
+						206 cell
+						207 cell
+						208 cell
+				209 text Total 9
+				210 container
+					211 button (disabled) Previous page
+					212 button Page 1
+					213 button (disabled) Next page
+				214 combo box (collapsed) Description: Page size, Value: 20/page, Secondary Actions: Expand
+					215 text 20/page
+
+The focused UI element is 1 AXWebArea Data tables > processed_issues - n8n, URL: n8n-itmo.cyrweb.ru/projects/OozpLkeZ8QUFySoJ/datatables/bR2zBeKYu4WNVMFM

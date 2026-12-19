@@ -193,7 +193,8 @@
       "position": [
         1420,
         0
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "id": "fce08953e4b30ec448d106ae8595169c",
@@ -490,6 +491,75 @@
         0,
         -460
       ]
+    },
+    {
+      "id": "bdbc3c8f5b2cd0cfbe831a8085266db2",
+      "name": "Build failure comment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function buildFailureComment({context, stage, error, executionId}) {\n  if (context?.repository !== 'shachenkovakate/ITMOv2' || !Number.isSafeInteger(context.number) || context.number < 1)\n    throw Error('Cannot notify: no validated Issue identity');\n  if (stage !== 'Execute classifier') throw Error('Cannot notify: unsupported failure stage');\n  const message = typeof error === 'string' ? error : typeof error?.message === 'string' ? error.message : '';\n  const status = Number(error?.statusCode ?? error?.httpCode ?? error?.status);\n  let reason = 'Не удалось выполнить автоматическую классификацию обращения.';\n  if (status === 401 || status === 403 || /\\b(401|403)\\b|unauthori[sz]ed|forbidden|invalid api key/i.test(message))\n    reason = 'Не удалось получить доступ к сервису классификации. Владельцу workflow нужно проверить подключение.';\n  else if (status === 429 || /\\b429\\b|rate.?limit|too many requests/i.test(message))\n    reason = 'Сервис классификации временно ограничил число запросов.';\n  else if (/timed?\\s*out|timeout|ETIMEDOUT/i.test(message))\n    reason = 'Сервис классификации не ответил за отведённое время.';\n  else if (/parser|parse|output.*format|invalid classifier confidence|schema|structured output/i.test(message))\n    reason = 'Ответ модели не прошёл проверку формата.';\n  const run = /^\\d+$/.test(String(executionId)) ? String(executionId) : 'не определён';\n  const body = `## ⚠️ Не удалось классифицировать Issue\\n\\n${reason}\\n\\nIssue сохранено в GitHub, но автоматическая обработка не завершена. Лейбл типа и обычный ответ в этом запуске не публиковались; запись об успешной обработке не добавлена.\\n\\n**Что делать:** попросите владельца workflow проверить ошибку в n8n. После устранения причины повторно доставьте исходное событие opened этого Issue через Redeliver в настройках webhook GitHub. Закрывать и заново открывать Issue не нужно.\\n\\nНомер запуска n8n: \\`${run}\\`.\\n\\n<!-- itmo-issue-failure:${run} -->`;\n  return {repository:context.repository,number:context.number,body,\n    failure_message:`Issue classification failed at Execute classifier; execution ${run}.`};\n}\nreturn [{json:buildFailureComment({context:$('Issue context').first().json,stage:$prevNode.name,error:$input.first().json.error,executionId:$execution.id})}];"
+      },
+      "position": [
+        1460,
+        640
+      ]
+    },
+    {
+      "id": "69639f3600670d8378ccd2f604c687ec",
+      "name": "Publish failure comment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $json.repository }}/issues/{{ $json.number }}/comments",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({body:$json.body}) }}"
+      },
+      "position": [
+        1780,
+        640
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "4O8jqJaRUiPW7mXF",
+          "name": "GitHub account 9"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "e3ee95839b77118b171a9d090b1afd0c",
+      "name": "Finish with error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "parameters": {
+        "errorMessage": "={{ $('Build failure comment').first().json.failure_message + ($json.html_url ? ' Failure comment published.' : ' Failure comment could not be published; inspect Publish failure comment.') }}"
+      },
+      "position": [
+        2100,
+        640
+      ]
+    },
+    {
+      "id": "7bd77c7f55924acb5bfd86708c8e6bca",
+      "name": "Failure note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Если классификация не удалась\nПонятный комментарий в Issue с причиной и следующим шагом.\nЗапись в processed_issues не добавляется. После уведомления запуск завершается со статусом Error.\nОшибка уведомления не запускает повторную отправку.",
+        "width": 1080,
+        "height": 400,
+        "color": 5
+      },
+      "position": [
+        1360,
+        420
+      ]
     }
   ],
   "connections": {
@@ -643,6 +713,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Build failure comment",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -651,6 +728,35 @@
         [
           {
             "node": "Record issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build failure comment": {
+      "main": [
+        [
+          {
+            "node": "Publish failure comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish failure comment": {
+      "main": [
+        [
+          {
+            "node": "Finish with error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finish with error",
             "type": "main",
             "index": 0
           }

@@ -129,7 +129,7 @@ function harness({response, failPublish=false}={}) {
    else if(name==='Skip reviewed PR') output=rows.has(input[0].json.pr_key)?[]:input;
    else if(['Get PR','Check current head'].includes(name)) output=[{json:{id:123,state:'open',head:{sha:'abcdef123'}}}];
    else if(name==='Get diff') output=[{json:{data:diff}}];
-   else if(name==='Review whole diff') {
+   else if(name==='Review diff') {
     calls.model++;assert.equal(input.length,1);assert.equal(JSON.parse(input[0].json.prompt).diff,diff);
     output=[{json:{output:response??JSON.stringify(valid())}}];
    } else if(name==='Publish inline review') {
@@ -161,10 +161,10 @@ test('closed event exits before model and GitHub requests',()=>{
  const h=harness();h.run({...opened,repository:liveRepo,action:'closed'});assert.deepEqual(h.calls,{model:0,publish:0});assert.deepEqual(h.trace,['Select command and model']);
 });
 test('whole-diff workflow has one item, no automatic model retries or agent loop',()=>{
- const prepare=workflow.nodes.find(n=>n.name==='Prepare whole diff');
+ const prepare=workflow.nodes.find(n=>n.name==='Prepare diff');
  const result=new Function('$input','$',prepare.parameters.jsCode)({first:()=>({json:{data:diff}})},()=>({first:()=>({json:{model:'a'}})}));
  assert.equal(result.length,1);assert.equal(result[0].json.hunks.length,2);
  assert.equal(workflow.nodes.find(n=>n.name==='Selected chat model').parameters.options.maxRetries,0);
- assert.equal(workflow.nodes.find(n=>n.name==='Review whole diff').parameters.options.maxIterations,1);
- assert.equal(workflow.nodes.find(n=>n.name==='Review whole diff').retryOnFail,false);
+ assert.equal(workflow.nodes.find(n=>n.name==='Review diff').parameters.options.maxIterations,1);
+ assert.equal(workflow.nodes.find(n=>n.name==='Review diff').retryOnFail,false);
 });

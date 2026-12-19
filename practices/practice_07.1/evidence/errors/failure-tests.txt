@@ -1,0 +1,21 @@
+✔ provider details and arbitrary error text never enter the public message (2.54592ms)
+✔ the second model receives its own retry command (0.251692ms)
+✔ oversized and binary PRs receive actionable instructions (0.18709ms)
+✔ invalid model output is explained without publishing it (0.19611ms)
+✔ publication failure never falsely claims that nothing was published (0.207072ms)
+✔ table failure links the published review and discourages duplicate runs (0.26246ms)
+✔ untrusted links and execution IDs cannot inject into public Markdown (0.267213ms)
+✔ missing or foreign PR identity fails closed (0.545268ms)
+✔ closed and changed PRs receive different next steps (0.215894ms)
+✔ every processing error reaches the comment branch then remains Error (2.934019ms)
+✔ a notification delivery failure stops without a notification loop or table write (0.342897ms)
+✔ early failure can recover the PR identity from the accepted trigger event (0.317189ms)
+✔ failure comments cannot trigger an AI review (0.811569ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17.820615

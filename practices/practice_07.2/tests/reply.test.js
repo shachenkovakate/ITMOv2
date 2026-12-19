@@ -16,7 +16,7 @@ for (const filename of ['issues.json','issues.verified.json']) {
    const raw=vm.runInNewContext(`(${match[1]})`,{$:name=>({first:()=>({json:data[name]})})},{timeout:1000});
    const body=JSON.parse(raw);
    assert.deepEqual(Object.keys(body),['body']);
-   assert.equal(body.body,`Спасибо за обращение! Тип — ${type}. Мы передали его на рассмотрение.`+(first_time?' Добро пожаловать! Правила участия: https://github.com/shachenkovakate/ITMOv2/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md':''));
+   assert.equal(body.body,(first_time?"Добро пожаловать!\nПравила участия: https://github.com/shachenkovakate/ITMOv2/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\n\n":"")+`Спасибо за обращение! Тип — ${type}. Мы передали его на рассмотрение.`);
   }
   assert.deepEqual(workflow.connections['Label unknown'].main[0].map(n=>n.node),['Record issue']);
   for (const type of ['bug','task','feature']) assert.deepEqual(workflow.connections['Label '+type].main[0].map(n=>n.node),['Reply to issue']);

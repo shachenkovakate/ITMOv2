@@ -337,7 +337,7 @@
         "method": "POST",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({body: \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\" + ($(\"Issue context\").first().json.first_time ? \" Добро пожаловать! Правила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\" : \"\")}) }}"
+        "jsonBody": "={{ JSON.stringify({body: ($(\"Issue context\").first().json.first_time ? \"Добро пожаловать!\\nПравила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\\n\\n\" : \"\") + \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\"}) }}"
       },
       "position": [
         1660,

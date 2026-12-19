@@ -18,13 +18,13 @@
         ],
         "options": {}
       },
-      "id": "9f3aadee-5ff5-46a4-96cb-5687a6ddf20e",
+      "id": "64862a64-0f4b-46c1-a00d-3eac40dbae34",
       "name": "Issue opened",
       "type": "n8n-nodes-base.githubTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        464
+        1200,
+        672
       ],
       "webhookId": "itmo-7-2-issues-kate",
       "credentials": {
@@ -36,15 +36,15 @@
     },
     {
       "parameters": {
-        "jsCode": "function normalizeIssue(event, repository) {\n  const b=event.body??event;\n  if(b.action!=='opened'||!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;\n  return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,first_time:b.issue.author_association==='NONE'};\n}\nconst issue=normalizeIssue($input.first().json,'shachenkovakate/ITMOv2');return issue?[{json:issue}]:[];"
+        "jsCode": "function normalizeIssue(event, repository) {\n  const b=event.body??event;\n  if(b.action!=='opened'||!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;\n  return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,author_association:b.issue.author_association};\n}\nconst issue=normalizeIssue($input.first().json,'shachenkovakate/ITMOv2');return issue?[{json:issue}]:[];"
       },
-      "id": "7cf431e3-7b91-4a7d-a651-54daf48319fa",
+      "id": "9c2f9d45-ea10-4a94-9cc3-51c908b119d7",
       "name": "Issue context",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        240,
-        464
+        1440,
+        672
       ]
     },
     {
@@ -65,26 +65,26 @@
           ]
         }
       },
-      "id": "2bea9845-e8bb-4a22-9878-d54b3bd69fd0",
+      "id": "4ff02db4-9861-4fcb-bd8d-dfb224c231cb",
       "name": "Skip processed issue",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        480,
-        464
+        1680,
+        672
       ]
     },
     {
       "parameters": {
         "jsCode": "return [{json:{title:$json.title,body:$json.body}}];"
       },
-      "id": "a830d611-c376-4e88-a106-3301e78d21e5",
+      "id": "59d1fe25-d2f3-4be4-a51d-088f537b1a83",
       "name": "Classifier arguments",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        720,
-        464
+        2400,
+        672
       ]
     },
     {
@@ -106,13 +106,13 @@
           "waitForSubWorkflow": true
         }
       },
-      "id": "339e36b9-b98e-4a1a-92ac-574b1f9ebdef",
+      "id": "aa256c1a-2d3e-41f9-8b30-4d91c025cd67",
       "name": "Execute classifier",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        944,
-        464
+        2624,
+        672
       ]
     },
     {
@@ -215,13 +215,13 @@
         },
         "options": {}
       },
-      "id": "4b6de451-f599-4f35-8c13-a51bdb6edcd6",
+      "id": "81ae1924-4fc3-4749-ac6d-b8f613efdf6a",
       "name": "Route type",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1168,
-        464
+        2848,
+        672
       ]
     },
     {
@@ -232,16 +232,16 @@
         "nodeCredentialType": "githubApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({labels:['bug', ...(true && $('Issue context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
+        "jsonBody": "={{ JSON.stringify({labels:['bug', ...(true && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
         "options": {}
       },
-      "id": "02879f51-a867-49bc-9715-3ea6f7e92464",
+      "id": "d35c4dd7-0f1a-421a-816d-00e1d325bfa0",
       "name": "Label bug",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1408,
-        304
+        3088,
+        512
       ],
       "credentials": {
         "githubApi": {
@@ -258,16 +258,16 @@
         "nodeCredentialType": "githubApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({labels:['task', ...(true && $('Issue context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
+        "jsonBody": "={{ JSON.stringify({labels:['task', ...(true && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
         "options": {}
       },
-      "id": "dfb1571e-f8aa-40e4-8a76-68ed2a5b7ab3",
+      "id": "0e2d2fd4-c2f2-4564-a19a-11e540e8681a",
       "name": "Label task",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1408,
-        464
+        3088,
+        672
       ],
       "credentials": {
         "githubApi": {
@@ -284,16 +284,16 @@
         "nodeCredentialType": "githubApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({labels:['feature-request', ...(true && $('Issue context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
+        "jsonBody": "={{ JSON.stringify({labels:['feature-request', ...(true && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
         "options": {}
       },
-      "id": "c3478d1a-e869-4fba-9290-4a81470cef52",
+      "id": "bff40c0b-cef5-45fa-ae62-daf17a9f1890",
       "name": "Label feature",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1408,
-        640
+        3088,
+        848
       ],
       "credentials": {
         "githubApi": {
@@ -310,16 +310,16 @@
         "nodeCredentialType": "githubApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({labels:['needs-triage', ...(false && $('Issue context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
+        "jsonBody": "={{ JSON.stringify({labels:['needs-triage', ...(false && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}",
         "options": {}
       },
-      "id": "55c76b7b-055a-416f-a06b-8e0e082e6bfd",
+      "id": "bf1aade9-3c03-41ce-a7cf-eb2b97769806",
       "name": "Label unknown",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1408,
-        800
+        3088,
+        1008
       ],
       "credentials": {
         "githubApi": {
@@ -336,16 +336,16 @@
         "nodeCredentialType": "githubApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({body: ($(\"Issue context\").first().json.first_time ? \"Добро пожаловать!\\nПравила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\\n\\n\" : \"\") + \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\"}) }}",
+        "jsonBody": "={{ JSON.stringify({body: ($(\"Welcome context\").first().json.first_time ? \"Добро пожаловать!\\nПравила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\\n\\n\" : \"\") + \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\"}) }}",
         "options": {}
       },
-      "id": "f4d2a7b3-4332-45aa-a8b2-e020bd4c00a8",
+      "id": "6f03e101-02f5-44f7-a092-191ae52830c9",
       "name": "Reply to issue",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1664,
-        464
+        3344,
+        672
       ],
       "credentials": {
         "githubApi": {
@@ -380,33 +380,157 @@
             "created_at": "={{ $('Issue context').first().json.created_at }}"
           },
           "matchingColumns": [],
-          "schema": []
+          "schema": [
+            {
+              "id": "issue_key",
+              "displayName": "issue_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "issue_id",
+              "displayName": "issue_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "author",
+              "displayName": "author",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "id": "7d2bd2ee-2e62-4c29-9f66-b32bd32b07b1",
+      "id": "700c925a-1ece-4e4a-ac77-a5d7dba6cd03",
       "name": "Record issue",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1904,
-        464
+        3584,
+        672
       ]
     },
     {
       "parameters": {
-        "content": "## Обращение → классификация → ответ\nТолько opened. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nData Table исключает повторную обработку.",
+        "content": "## Обращение → классификация → ответ\nТолько opened. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nПервое Issue автора определяется по истории GitHub, включая закрытые Issues; PR исключены.\nПриветствие и правила — только при первом Issue.\nData Table исключает повторную обработку.",
         "height": 400,
-        "width": 1100,
+        "width": 1500,
         "color": 5
       },
-      "id": "216a4fb7-c256-4e05-9b24-b52172c88d39",
+      "id": "a4079834-4ef0-49ce-865c-b5074e9ab8b2",
       "name": "Logic",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        0
+        1200,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $('Issue context').first().json.repository }}/issues",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "creator",
+              "value": "={{ $('Issue context').first().json.author }}"
+            },
+            {
+              "name": "state",
+              "value": "all"
+            },
+            {
+              "name": "sort",
+              "value": "created"
+            },
+            {
+              "name": "direction",
+              "value": "asc"
+            },
+            {
+              "name": "per_page",
+              "value": "100"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "pagination": {
+            "pagination": {
+              "parameters": {
+                "parameters": [
+                  {
+                    "name": "page",
+                    "value": "={{ $pageCount + 1 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ $response.body.length < 100 }}"
+            }
+          }
+        }
+      },
+      "id": "3a1855d7-9e77-4f73-aa24-178266efe8fd",
+      "name": "Get author issues",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        672
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "4O8jqJaRUiPW7mXF",
+          "name": "GitHub account 9"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function welcomeContext(issue, pages) {\n  // Use GitHub history, including closed Issues; a PR is not an Issue here.\n  if (!pages.length || pages.some(p => p.statusCode !== 200 || !Array.isArray(p.body)))\n    throw Error('Cannot verify author issue history');\n  if (pages.at(-1).body.length >= 100 || pages.slice(0, -1).some(p => p.body.length !== 100))\n    throw Error('Incomplete author issue history');\n  const history = pages.flatMap(p => p.body).filter(i => !i.pull_request);\n  if (history.some(i => !Number.isInteger(i.number) || !Number.isFinite(Date.parse(i.created_at)) ||\n      i.user?.login?.toLowerCase() !== issue.author.toLowerCase()))\n    throw Error('Invalid author issue history');\n  // A known earlier Issue is enough to rule out a welcome even if GitHub has not listed the new Issue yet.\n  if (!history.some(i => i.number <= issue.number))\n    throw Error('Current Issue is missing from author history');\n  history.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.number - b.number);\n  return {...issue, first_time: history[0].number === issue.number, first_issue_number: history[0].number};\n}\nreturn [{json:welcomeContext($('Issue context').first().json,$input.all().map(i=>i.json))}];"
+      },
+      "id": "2a41b297-96c0-4ee6-9f69-7032ddc95575",
+      "name": "Welcome context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        672
       ]
     }
   ],
@@ -514,7 +638,7 @@
       "main": [
         [
           {
-            "node": "Classifier arguments",
+            "node": "Get author issues",
             "type": "main",
             "index": 0
           }
@@ -553,6 +677,28 @@
           }
         ]
       ]
+    },
+    "Get author issues": {
+      "main": [
+        [
+          {
+            "node": "Welcome context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Welcome context": {
+      "main": [
+        [
+          {
+            "node": "Classifier arguments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -560,7 +706,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "84d18776-f043-4734-96fd-b5ec3d919109",
+  "versionId": "4167a07d-8606-46ca-acd3-167774a45f29",
   "meta": {
     "instanceId": "68dbbb4e8fa686c3fd4e9982ade6836edb66976f207553e7ac22df961581c78c"
   },

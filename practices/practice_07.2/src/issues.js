@@ -2,7 +2,23 @@
 function normalizeIssue(event, repository) {
   const b=event.body??event;
   if(b.action!=='opened'||!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;
-  return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,first_time:b.issue.author_association==='NONE'};
+  return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,author_association:b.issue.author_association};
+}
+function welcomeContext(issue, pages) {
+  // Use GitHub history, including closed Issues; a PR is not an Issue here.
+  if (!pages.length || pages.some(p => p.statusCode !== 200 || !Array.isArray(p.body)))
+    throw Error('Cannot verify author issue history');
+  if (pages.at(-1).body.length >= 100 || pages.slice(0, -1).some(p => p.body.length !== 100))
+    throw Error('Incomplete author issue history');
+  const history = pages.flatMap(p => p.body).filter(i => !i.pull_request);
+  if (history.some(i => !Number.isInteger(i.number) || !Number.isFinite(Date.parse(i.created_at)) ||
+      i.user?.login?.toLowerCase() !== issue.author.toLowerCase()))
+    throw Error('Invalid author issue history');
+  // A known earlier Issue is enough to rule out a welcome even if GitHub has not listed the new Issue yet.
+  if (!history.some(i => i.number <= issue.number))
+    throw Error('Current Issue is missing from author history');
+  history.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.number - b.number);
+  return {...issue, first_time: history[0].number === issue.number, first_issue_number: history[0].number};
 }
 function classifyResult(result) {
   const r=result.output??result;
@@ -40,4 +56,4 @@ function renderReport(data, annotation) {
   const table=(title,body)=>`<h2 style="font-size:18px;margin-top:30px">${title}</h2><table style="width:100%;border-collapse:collapse;text-align:left"><tr style="background:#eef2ff"><th style="padding:10px">Группа</th><th>Issues</th><th>Δ</th></tr>${body}</table>`;
   return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Неделя в обращениях</title></head><body style="margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172554"><div style="max-width:680px;margin:32px auto;background:#fff;padding:32px;border-radius:16px"><div style="font-size:12px;letter-spacing:2px;color:#6366f1">ITMO · GITHUB ISSUES</div><h1 style="font-size:30px">Неделя в обращениях</h1><p>${date(data.current.start)} — ${date(data.current.end)} МСК<br>Правая граница периода не включена.</p><div style="padding:20px;background:#172554;color:#fff;border-radius:12px"><strong style="font-size:36px">${data.current.total}</strong><br>новых классифицированных обращений · Δ ${delta(data.delta?.total)}</div>${table('По типам',rows(Object.entries(data.current.types).map(([k,v])=>[k,v,data.delta?.types[k]])))}${table('По авторам',rows([...new Set([...Object.keys(data.current.authors),...Object.keys(data.previous?.authors??{})])].sort((a,b)=>(data.current.authors[b]??0)-(data.current.authors[a]??0)).map(k=>[k,data.current.authors[k]??0,data.delta?.authors[k]])))}<h2 style="font-size:18px;margin-top:30px">AI-комментарий недели</h2><p style="line-height:1.6;white-space:pre-wrap">${esc(annotation)}</p><p style="font-size:12px;color:#64748b">${data.previous?(data.previous.source==='simulated'?'Предыдущая неделя — явно смоделированный учебный пример, не реальные данные GitHub.':'Сравнение с предыдущим семидневным периодом.'):'Предыдущего периода в Data Table пока нет, сравнение не рассчитано.'} В отчёте учитываются Issues с лейблами bug, task, feature-request и needs-triage. PR исключены.</p></div></body></html>`;
 }
-module.exports={normalizeIssue,classifyResult,weekWindow,aggregateIssues,compareWeeks,renderReport};
+module.exports={normalizeIssue,welcomeContext,classifyResult,weekWindow,aggregateIssues,compareWeeks,renderReport};

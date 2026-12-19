@@ -29,20 +29,27 @@ begin('ITMO 7.2 · Обработка Issues');
 add('Issue opened','n8n-nodes-base.githubTrigger',1,{owner:table('shachenkovakate'),repository:table('ITMOv2'),events:['issues'],options:{}},0,0,{credentials:github,webhookId:'itmo-7-2-issues-kate'});
 code('Issue context',`${lib.normalizeIssue}\nconst issue=normalizeIssue($input.first().json,'shachenkovakate/ITMOv2');return issue?[{json:issue}]:[];`,240,0);
 add('Skip processed issue','n8n-nodes-base.dataTable',1,{resource:'row',operation:'rowNotExists',dataTableId:table(config.issuesTable),matchType:'allConditions',filters:conditions('issue_key')},480,0);
+http('Get author issues',"=https://api.github.com/repos/{{ $('Issue context').first().json.repository }}/issues",{
+ sendQuery:true,queryParameters:{parameters:[{name:'creator',value:"={{ $('Issue context').first().json.author }}"},{name:'state',value:'all'},{name:'sort',value:'created'},{name:'direction',value:'asc'},{name:'per_page',value:'100'}]},
+ options:{response:{response:{fullResponse:true,responseFormat:'json'}},pagination:{pagination:{paginationMode:'updateAParameterInEachRequest',parameters:{parameters:[{type:'qs',name:'page',value:'={{ $pageCount + 1 }}'}]},paginationCompleteWhen:'other',completeExpression:'={{ $response.body.length < 100 }}',limitPagesFetched:false}}}
+},720,0);
+code('Welcome context',`${lib.welcomeContext}\nreturn [{json:welcomeContext($('Issue context').first().json,$input.all().map(i=>i.json))}];`,960,0);
 code('Classifier arguments',"return [{json:{title:$json.title,body:$json.body}}];",720,0);
 add('Execute classifier','n8n-nodes-base.executeWorkflow',1.2,{source:'database',workflowId:{__rl:true,value:config.classifierId??'',mode:'id'},mode:'once',options:{waitForSubWorkflow:true}},940,0);
 add('Route type','n8n-nodes-base.switch',3.2,{rules:{values:['bug','task','feature','unknown'].map(type=>({conditions:{options:{caseSensitive:true,leftValue:'',typeValidation:'strict',version:2},conditions:[{leftValue:'={{ $json.type }}',rightValue:type,operator:{type:'string',operation:'equals'}}],combinator:'and'},renameOutput:true,outputKey:type}))},options:{}},1160,0);
 const issueUrl="=https://api.github.com/repos/{{ $('Issue context').first().json.repository }}/issues/{{ $('Issue context').first().json.number }}";
 ['bug','task','feature','unknown'].forEach((type,i)=>{
  const label={bug:'bug',task:'task',feature:'feature-request',unknown:'needs-triage'}[type];
- http('Label '+type,issueUrl+'/labels',{method:'POST',sendBody:true,specifyBody:'json',jsonBody:`={{ JSON.stringify({labels:['${label}', ...(${type!=='unknown'} && $('Issue context').first().json.first_time ? ['first-time-contributor']:[])]}) }}`},1400,i*170-170);
+ http('Label '+type,issueUrl+'/labels',{method:'POST',sendBody:true,specifyBody:'json',jsonBody:`={{ JSON.stringify({labels:['${label}', ...(${type!=='unknown'} && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}`},1400,i*170-170);
  link('Route type','Label '+type,i);
  if(type!=='unknown')link('Label '+type,'Reply to issue');else link('Label '+type,'Record issue');
 });
-http('Reply to issue',issueUrl+'/comments',{method:'POST',sendBody:true,specifyBody:'json',jsonBody:'={{ JSON.stringify({body: ($("Issue context").first().json.first_time ? "Добро пожаловать!\\nПравила участия: https://github.com/" + $("Issue context").first().json.repository + "/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\\n\\n" : "") + "Спасибо за обращение! Тип — " + $("Execute classifier").first().json.type + ". Мы передали его на рассмотрение."}) }}'},1660,0);
+http('Reply to issue',issueUrl+'/comments',{method:'POST',sendBody:true,specifyBody:'json',jsonBody:'={{ JSON.stringify({body: ($("Welcome context").first().json.first_time ? "Добро пожаловать!\\nПравила участия: https://github.com/" + $("Issue context").first().json.repository + "/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\\n\\n" : "") + "Спасибо за обращение! Тип — " + $("Execute classifier").first().json.type + ". Мы передали его на рассмотрение."}) }}'},1660,0);
 add('Record issue','n8n-nodes-base.dataTable',1,{resource:'row',operation:'upsert',dataTableId:table(config.issuesTable),matchType:'allConditions',filters:conditions('issue_key'),columns:{mappingMode:'defineBelow',value:Object.fromEntries(['issue_key','issue_id','author','created_at'].map(k=>[k,`={{ $('Issue context').first().json.${k} }}`])),matchingColumns:[],schema:[]},options:{}},1900,0);
-link('Issue opened','Issue context');link('Issue context','Skip processed issue');link('Skip processed issue','Classifier arguments');link('Classifier arguments','Execute classifier');link('Execute classifier','Route type');link('Reply to issue','Record issue');
-note('Logic','## Обращение → классификация → ответ\nТолько opened. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nData Table исключает повторную обработку.',0,-460,1100);save('issues.json');
+link('Issue opened','Issue context');link('Issue context','Skip processed issue');link('Skip processed issue','Get author issues');link('Get author issues','Welcome context');link('Welcome context','Classifier arguments');link('Classifier arguments','Execute classifier');link('Execute classifier','Route type');link('Reply to issue','Record issue');
+note('Logic','## Обращение → классификация → ответ\nТолько opened. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nПервое Issue автора определяется по истории GitHub, включая закрытые Issues; PR исключены.\nПриветствие и правила — только при первом Issue.\nData Table исключает повторную обработку.',0,-460,1500);
+for(const n of w.nodes) if(!['Issue opened','Issue context','Skip processed issue','Get author issues','Welcome context','Logic'].includes(n.name)) n.position[0]+=480;
+save('issues.json');
 
 begin('ITMO 7.2 · Недельный отчёт');
 add('Every Monday 09 Moscow','n8n-nodes-base.scheduleTrigger',1.2,{rule:{interval:[{field:'cronExpression',expression:'0 9 * * MON'}]}},0,0);

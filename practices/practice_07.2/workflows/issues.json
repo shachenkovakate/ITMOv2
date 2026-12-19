@@ -40,7 +40,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "parameters": {
-        "jsCode": "function normalizeIssue(event, repository) {\n  const b=event.body??event;\n  if(b.action!=='opened'||!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;\n  return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,first_time:b.issue.author_association==='NONE'};\n}\nconst issue=normalizeIssue($input.first().json,'shachenkovakate/ITMOv2');return issue?[{json:issue}]:[];"
+        "jsCode": "function normalizeIssue(event, repository) {\n  const b=event.body??event;\n  if(b.action!=='opened'||!b.issue||b.issue.pull_request||b.repository?.full_name!==repository) return null;\n  return {repository,number:b.issue.number,issue_id:String(b.issue.id),issue_key:`${repository}#${b.issue.number}`,title:b.issue.title,body:b.issue.body??'',author:b.issue.user.login,created_at:b.issue.created_at,author_association:b.issue.author_association};\n}\nconst issue=normalizeIssue($input.first().json,'shachenkovakate/ITMOv2');return issue?[{json:issue}]:[];"
       },
       "position": [
         240,
@@ -77,6 +77,90 @@
       ]
     },
     {
+      "id": "700236be1d96fa5ab5283982bc3f9ebe",
+      "name": "Get author issues",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $('Issue context').first().json.repository }}/issues",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "pagination": {
+            "pagination": {
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "page",
+                    "value": "={{ $pageCount + 1 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ $response.body.length < 100 }}",
+              "limitPagesFetched": false
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "creator",
+              "value": "={{ $('Issue context').first().json.author }}"
+            },
+            {
+              "name": "state",
+              "value": "all"
+            },
+            {
+              "name": "sort",
+              "value": "created"
+            },
+            {
+              "name": "direction",
+              "value": "asc"
+            },
+            {
+              "name": "per_page",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "position": [
+        720,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "4O8jqJaRUiPW7mXF",
+          "name": "GitHub account 9"
+        }
+      }
+    },
+    {
+      "id": "db05f9acb141f416a2a09f5814f8aa06",
+      "name": "Welcome context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function welcomeContext(issue, pages) {\n  // Use GitHub history, including closed Issues; a PR is not an Issue here.\n  if (!pages.length || pages.some(p => p.statusCode !== 200 || !Array.isArray(p.body)))\n    throw Error('Cannot verify author issue history');\n  if (pages.at(-1).body.length >= 100 || pages.slice(0, -1).some(p => p.body.length !== 100))\n    throw Error('Incomplete author issue history');\n  const history = pages.flatMap(p => p.body).filter(i => !i.pull_request);\n  if (history.some(i => !Number.isInteger(i.number) || !Number.isFinite(Date.parse(i.created_at)) ||\n      i.user?.login?.toLowerCase() !== issue.author.toLowerCase()))\n    throw Error('Invalid author issue history');\n  // A known earlier Issue is enough to rule out a welcome even if GitHub has not listed the new Issue yet.\n  if (!history.some(i => i.number <= issue.number))\n    throw Error('Current Issue is missing from author history');\n  history.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.number - b.number);\n  return {...issue, first_time: history[0].number === issue.number, first_issue_number: history[0].number};\n}\nreturn [{json:welcomeContext($('Issue context').first().json,$input.all().map(i=>i.json))}];"
+      },
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
       "id": "53c516e73b2cbc303a86f0e8fca8d52c",
       "name": "Classifier arguments",
       "type": "n8n-nodes-base.code",
@@ -85,7 +169,7 @@
         "jsCode": "return [{json:{title:$json.title,body:$json.body}}];"
       },
       "position": [
-        720,
+        1200,
         0
       ]
     },
@@ -107,7 +191,7 @@
         }
       },
       "position": [
-        940,
+        1420,
         0
       ]
     },
@@ -216,7 +300,7 @@
         "options": {}
       },
       "position": [
-        1160,
+        1640,
         0
       ]
     },
@@ -233,10 +317,10 @@
         "method": "POST",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({labels:['bug', ...(true && $('Issue context').first().json.first_time ? ['first-time-contributor']:[])]}) }}"
+        "jsonBody": "={{ JSON.stringify({labels:['bug', ...(true && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}"
       },
       "position": [
-        1400,
+        1880,
         -170
       ],
       "credentials": {
@@ -259,10 +343,10 @@
         "method": "POST",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({labels:['task', ...(true && $('Issue context').first().json.first_time ? ['first-time-contributor']:[])]}) }}"
+        "jsonBody": "={{ JSON.stringify({labels:['task', ...(true && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}"
       },
       "position": [
-        1400,
+        1880,
         0
       ],
       "credentials": {
@@ -285,10 +369,10 @@
         "method": "POST",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({labels:['feature-request', ...(true && $('Issue context').first().json.first_time ? ['first-time-contributor']:[])]}) }}"
+        "jsonBody": "={{ JSON.stringify({labels:['feature-request', ...(true && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}"
       },
       "position": [
-        1400,
+        1880,
         170
       ],
       "credentials": {
@@ -311,10 +395,10 @@
         "method": "POST",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({labels:['needs-triage', ...(false && $('Issue context').first().json.first_time ? ['first-time-contributor']:[])]}) }}"
+        "jsonBody": "={{ JSON.stringify({labels:['needs-triage', ...(false && $('Welcome context').first().json.first_time ? ['first-time-contributor']:[])]}) }}"
       },
       "position": [
-        1400,
+        1880,
         340
       ],
       "credentials": {
@@ -337,10 +421,10 @@
         "method": "POST",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({body: ($(\"Issue context\").first().json.first_time ? \"Добро пожаловать!\\nПравила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\\n\\n\" : \"\") + \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\"}) }}"
+        "jsonBody": "={{ JSON.stringify({body: ($(\"Welcome context\").first().json.first_time ? \"Добро пожаловать!\\nПравила участия: https://github.com/\" + $(\"Issue context\").first().json.repository + \"/blob/practice_07_2/practices/practice_07.2/CONTRIBUTING.md\\n\\n\" : \"\") + \"Спасибо за обращение! Тип — \" + $(\"Execute classifier\").first().json.type + \". Мы передали его на рассмотрение.\"}) }}"
       },
       "position": [
-        1660,
+        2140,
         0
       ],
       "credentials": {
@@ -387,7 +471,7 @@
         "options": {}
       },
       "position": [
-        1900,
+        2380,
         0
       ]
     },
@@ -397,8 +481,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "parameters": {
-        "content": "## Обращение → классификация → ответ\nТолько opened. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nData Table исключает повторную обработку.",
-        "width": 1100,
+        "content": "## Обращение → классификация → ответ\nТолько opened. Классификатор вынесен в отдельный workflow.\nconfidence < 0.8 → needs-triage без комментария.\nПервое Issue автора определяется по истории GitHub, включая закрытые Issues; PR исключены.\nПриветствие и правила — только при первом Issue.\nData Table исключает повторную обработку.",
+        "width": 1500,
         "height": 400,
         "color": 5
       },
@@ -508,6 +592,28 @@
       ]
     },
     "Skip processed issue": {
+      "main": [
+        [
+          {
+            "node": "Get author issues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get author issues": {
+      "main": [
+        [
+          {
+            "node": "Welcome context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Welcome context": {
       "main": [
         [
           {

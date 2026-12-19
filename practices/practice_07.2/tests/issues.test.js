@@ -6,7 +6,7 @@ test('only opened Issues in the configured repo are processed',()=>{
  assert.equal(normalizeIssue({...event,action:'labeled'},'owner/repo'),null);
  assert.equal(normalizeIssue(event,'other/repo'),null);
  assert.equal(normalizeIssue({...event,issue:{...event.issue,pull_request:{}}},'owner/repo'),null);
- assert.deepEqual(normalizeIssue(event,'owner/repo'),{repository:'owner/repo',number:6,issue_id:'42',issue_key:'owner/repo#6',title:'Title',body:'',author:'kate',created_at:undefined,first_time:true});
+ assert.deepEqual(normalizeIssue(event,'owner/repo'),{repository:'owner/repo',number:6,issue_id:'42',issue_key:'owner/repo#6',title:'Title',body:'',author:'kate',created_at:undefined,author_association:'NONE'});
 });
 test('confidence threshold including exact boundary and structured output',()=>{
  assert.equal(classifyResult({type:'bug',confidence:.7999}).type,'unknown');

@@ -1,0 +1,23 @@
+✔ only opened Issues in the configured repo are processed (0.994922ms)
+✔ confidence threshold including exact boundary and structured output (0.234533ms)
+✔ Monday schedule covers exactly seven days and uses Moscow date (0.338069ms)
+✔ aggregation deduplicates labels, excludes PRs and exact end boundary (0.212668ms)
+✔ incomplete search is an error, never a partial report (0.123115ms)
+✔ deltas retain authors who disappeared (0.172854ms)
+✔ email escapes model text and labels simulated baseline clearly (9.428015ms)
+✔ issues.json: reply expression produces valid GitHub JSON for each type and author (5.434544ms)
+✔ issues.verified.json: reply expression produces valid GitHub JSON for each type and author (3.116656ms)
+✔ first actual Issue gets welcome for any repository association (3.548326ms)
+✔ closed earlier Issue prevents another welcome even for NONE (0.109462ms)
+✔ earlier PR does not count; equal timestamps use issue number (0.088652ms)
+✔ all pages are inspected, including after a page full of PRs (0.156945ms)
+✔ missing, failed, malformed or incomplete history cannot grant welcome (0.226006ms)
+✔ known older Issue prevents welcome while current Issue is not listed yet (0.06654ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.053146

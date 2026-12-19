@@ -1,0 +1,23 @@
+[
+  {
+    "repository": "shachenkovakate/ITMOv2",
+    "author": "shachenkovakate",
+    "number": 6,
+    "first_time": true,
+    "first_issue_number": 6
+  },
+  {
+    "repository": "shachenkovakate/ITMOv2",
+    "author": "shachenkovakate",
+    "number": 12,
+    "first_time": false,
+    "first_issue_number": 6
+  },
+  {
+    "repository": "shachenkovakate/ITMOv2",
+    "author": "shachenkovakate",
+    "number": 15,
+    "first_time": false,
+    "first_issue_number": 6
+  }
+]

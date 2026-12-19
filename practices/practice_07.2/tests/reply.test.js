@@ -12,7 +12,7 @@ for (const filename of ['issues.json','issues.verified.json']) {
   const match=node.parameters.jsonBody.match(/^=\{\{\s*([\s\S]*?)\s*\}\}$/);
   assert.ok(match,'A complete n8n expression is required');
   for (const type of ['bug','task','feature']) for (const first_time of [false,true]) {
-   const data={'Execute classifier':{type},'Issue context':{repository:'shachenkovakate/ITMOv2',first_time}};
+   const data={'Execute classifier':{type},'Issue context':{repository:'shachenkovakate/ITMOv2'},'Welcome context':{first_time}};
    const raw=vm.runInNewContext(`(${match[1]})`,{$:name=>({first:()=>({json:data[name]})})},{timeout:1000});
    const body=JSON.parse(raw);
    assert.deepEqual(Object.keys(body),['body']);

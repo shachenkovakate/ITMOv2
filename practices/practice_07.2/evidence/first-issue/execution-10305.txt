@@ -1,0 +1,16 @@
+Browser tab: 24, Title: "▶️ ITMO 7.2 · Обработка Issues - n8n", URL: "https://n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10305".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
++							1052 text 1 item
++							1053 text 1 item
+~						1049 pop up button (collapsed) Description: Actions, ID: reka-dropdown-menu-trigger-v-0-584, Secondary Actions: Expand
+~						1050 button Collapse panel
++								1054 container
++									1055 text Success  in  0s
++								1056 text Started 18:35:25.502, 19 Dec
++								1057 container
++									1058 text Success  in  15ms
++								1059 text Started 18:35:25.503, 19 Dec
++								1060 container
++									1061 text Success  in  25ms
++								1062 text Started 18:35:25.518, 19 Dec
+The focused UI element is 792 link Description: Dec 19, 18:35:25 Succeededin 240ms, URL: n8n-itmo.cyrweb.ru/workflow/J8IZbs5P8JF0lzUl/executions/10305

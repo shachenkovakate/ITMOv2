@@ -1,0 +1,16 @@
+
+> nit-story-board@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/kate/Documents/ITMO/AI/ITMOv2/practices/practice_08/storymap/app
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  21:12:19
+   Duration  7.32s (tests 51%, environment 30%, import 12%, setup 5%, transform 2%)
+
+    Isolate  3 workers spawned · ~802ms startup each (spawn + environment, per file)
+             at least ~1.60s faster with isolate: false — reuses workers across files instead of one per file

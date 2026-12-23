@@ -1,0 +1,334 @@
+
+> nit-story-board@1.0.0 test
+> vitest run tests/app.test.tsx -t returns keyboard focus
+
+
+ RUN  v5.1.2 /home/kate/Documents/ITMO/AI/ITMOv2/practices/practice_08/storymap/app
+
+ ❯ tests/app.test.tsx (10 tests | 1 failed | 9 skipped) 1336ms
+   × returns keyboard focus to the opener after Escape 1334ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app.test.tsx > returns keyboard focus to the opener after Escape
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <button
+  aria-label="Заметка"
+  class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-primary text-primary-foreground hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3"
+  data-size="default"
+  data-slot="button"
+  data-variant="default"
+>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-plus"
+    fill="none"
+    height="17"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="17"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M5 12h14"
+    />
+    <path
+      d="M12 5v14"
+    />
+  </svg>
+  <span>
+    Заметка
+  </span>
+</button>
+Received element with focus:
+  <body
+  style=""
+>
+  <div>
+    <a
+      class="skip-link"
+      href="#workspace"
+    >
+      К рабочей доске
+    </a>
+    <div
+      class="app-shell"
+    >
+      <aside
+        class="sidebar"
+      >
+        <div
+          class="brand"
+        >
+          <svg … />
+          нить
+          <span … />
+        </div>
+        <div
+          class="book-cover"
+        >
+          <div … />
+          <h2 … />
+          <div … />
+        </div>
+        <nav
+          aria-label="Разделы"
+        >
+          <button … />
+          <button … />
+          <button … />
+        </nav>
+        <div
+          class="sidebar-rule"
+        />
+        <div
+          class="sidebar-caption"
+        >
+          ДОБАВИТЬ НА ДОСКУ
+        </div>
+        <div
+          class="add-tools"
+        >
+          <button … />
+          <button … />
+          <button … />
+          <button … />
+        </div>
+        <div
+          class="sidebar-foot"
+        >
+          <svg … />
+          <span … />
+        </div>
+      </aside>
+      <main
+        class="workspace"
+        id="workspace"
+        tabindex="-1"
+      >
+        <header
+          class="topbar"
+        >
+          <div … />
+          <div … />
+        </header>
+        <div
+          class="board-toolbar"
+        >
+          <div … />
+          <label … />
+          <button … />
+        </div>
+        <div
+          class="work-surface"
+        >
+          <div … />
+          <div … />
+        </div>
+        <div
+          class="announcement sr-only"
+          role="status"
+        />
+      </main>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body[39m
+    [33mstyle[39m=[32m""[39m
+  [36m>[39m
+    [36m<div>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#workspace"[39m
+      [36m>[39m
+        [0mК рабочей доске[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"app-shell"[39m
+      [36m>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"sidebar"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"brand"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-network"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"31"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"31"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"6"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"6"[39m
+                [33mx[39m=[32m"16"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"6"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"6"[39m
+                [33mx[39m=[32m"2"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"6"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"6"[39m
+                [33mx[39m=[32m"9"[39m
+                [33my[39m=[32m"2"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 12V8"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mнить[0m
+            [36m<span>[39m
+              [0m.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"book-cover"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"book-label"[39m
+            [36m>[39m
+              [0mМой роман[0m
+            [36m</div>[39m
+            [36m<h2>[39m
+              [0mПока горит маяк[0m
+            [36m</h2>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"book-art"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"moon"[39m
+              [36m/>[39m
+              [36m<svg[39m
+                [33mviewBox[39m=[32m"0 0 160 90"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M0 85Q25 68 55 80T115 82T160 78M92 80l6-48h18l6 48M94 32h25l-5-7h-15zM101 25V15h10v10M95 17h22M101 14l5-7 7 7M103 44l-35 7M109 51l35-10"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Разделы"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Доска истории"[39m
+              [33mclass[39m=[32m"active"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-layout-grid"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"7"[39m
+                  [33mrx[39m=[32m"1"[39m
+                  [33mwidth[39m=[32m"7"[39m
+                  [33mx[39m=[32m"3"[39m
+                  [33my[39m=[32m"3"[39m
+                [36m/>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"7"[39m
+                  [33mrx[39m=[32m"1"[39m
+                  [33mwidth[39m=[32m"7"[39m
+                  [33mx[39m=[32m"14"[39m
+                  [33my[39m=[32m"3"[39m
+                [36m/>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"7"[39m
+                  [33mrx[39m=[32m"1"[39m
+                  [33mwidth[39m=[32m"7"[39m
+                  [33mx[39m=[32m"14"[39m
+                  [33my[39m=[32m"14"[39m
+                [36m/>[39m
+                [36m<rect[39m
+                  [33mheight[39m=[32m"7"[39m
+                  [33mrx[39m=[32m"1"[39m
+                  [33mwidth[39m=[32m"7"[39m
+                  [33mx[39m=[32m"3"[39m
+                  [33my[39m=[32m"14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span>[39m
+                [0mДоска истории[0m
+              [36m</span>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Все карточки 10"[39m
+              [33mclass[39m=[32m""[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-list"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"18"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"18"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 5h.01"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 12h.01"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 19h.01"[39m
+                [36m/>[39m
+                [36m<path[3...
+ ❯ tests/app.test.tsx:234:38
+    232|   expect(screen.getByLabelText("Название *")).toHaveFocus();
+    233|   await user.keyboard("{Escape}");
+    234|   await waitFor(() => expect(opener).toHaveFocus());
+       |                                      ^
+    235| });
+    236|
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  21:10:47
+   Duration  2.83s (tests 50%, environment 24%, import 13%, transform 10%, setup 3%)

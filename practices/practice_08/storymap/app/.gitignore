@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.env*
+coverage/
+*.log
+
+# TypeScript sources in a directory excluded by the course Python template
+!/src/lib/
+!/src/lib/*.ts

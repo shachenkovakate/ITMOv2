@@ -1,0 +1,22 @@
+
+> nit-story-board@1.0.0 test:server
+> node --import tsx tests/server.test.ts
+
+(node:178) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ store returns an actual validated project and calculated issues (2.807865ms)
+✔ mutation saves coordinates, text and increments revision (7.089823ms)
+✔ same operation retry is idempotent (1.998443ms)
+✔ old revision never overwrites newer data (2.267168ms)
+✔ reusing operation key with changed payload is rejected (1.492653ms)
+✔ invalid data rejected without a partial write (2.597141ms)
+✔ data survives opening a fresh database connection (4.033184ms)
+✔ empty project is supported (0.483701ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.541113
